@@ -17,24 +17,11 @@ Public-safe work sample covering monitoring, alerting, backup automation, retent
 - Backup activity required documented scripts, retention behavior, and restoration verification.
 - Cloud resources needed periodic cost review for unused or oversized components.
 
-## Mermaid Architecture Diagram
+## Architecture Diagram
 
-```mermaid
-flowchart TB
-  Apps[Application Workloads] --> Logs[CloudWatch Logs]
-  Apps --> Metrics[CloudWatch Metrics]
-  Metrics --> Alarms[CloudWatch Alarms]
-  Alarms --> Notify[Email / Incident Notification]
-  Jenkins[Jenkins Server] --> JenkinsBackup[Jenkins Home Backup]
-  Mongo[MongoDB / Document Store] --> DbDump[Database Dump]
-  Search[Elasticsearch / Search Layer] --> Snapshot[Snapshot / Backup Export]
-  JenkinsBackup --> S3[S3 Backup Bucket]
-  DbDump --> S3
-  Snapshot --> S3
-  S3 --> Lifecycle[S3 Lifecycle and Retention]
-  Cost[Cost Review] --> Rightsize[Rightsizing / Cleanup]
-  Cost --> Lifecycle
-```
+![Monitoring, Backup and Cost Optimization architecture diagram](../assets/diagrams/project-03-smart-building-monitoring-backup.svg)
+
+*Editable source: [project-03-smart-building-monitoring-backup.drawio](../assets/diagrams/project-03-smart-building-monitoring-backup.drawio)*
 
 ## My Responsibilities
 

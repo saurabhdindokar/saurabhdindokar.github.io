@@ -17,23 +17,11 @@ Public-safe work sample for AWS migration using ECS/Fargate, ALB, ECR, S3, Cloud
 - Frontend and backend components needed a clean AWS delivery pattern with secure routing and secret handling.
 - Migration documentation needed to cover deployment, monitoring, backup, rollback, and production handover.
 
-## Mermaid Architecture Diagram
+## Architecture Diagram
 
-```mermaid
-flowchart TB
-  Users[Users / Devices] --> Route53[Route 53 DNS]
-  Route53 --> WAF[AWS WAF]
-  WAF --> CloudFront[CloudFront CDN]
-  CloudFront --> S3[S3 Frontend Hosting]
-  WAF --> ALB[Application Load Balancer]
-  ALB --> ECS[ECS Fargate Services]
-  ECS --> ECR[Amazon ECR]
-  ECS --> Secrets[Secrets Manager]
-  ECS --> DB[(Private Database Layer)]
-  ECS --> CW[CloudWatch Logs and Metrics]
-  DB --> Backup[Automated Backup / Snapshot]
-  Backup --> DR[DR / Restore Validation]
-```
+![AWS ECS/Fargate Migration architecture diagram](../assets/diagrams/project-04-iot-healthcare-ecs-migration.svg)
+
+*Editable source: [project-04-iot-healthcare-ecs-migration.drawio](../assets/diagrams/project-04-iot-healthcare-ecs-migration.drawio)*
 
 ## My Responsibilities
 

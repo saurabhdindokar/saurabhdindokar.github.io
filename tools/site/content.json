@@ -1,0 +1,2156 @@
+{
+ "professional": [
+  {
+   "path": "project-pocs/01-smart-building-eks-migration-poc.html",
+   "title": "Smart Building Management Platform - On-Prem to AWS EKS Migration",
+   "description": "Full enterprise migration from self-managed hosting to AWS EKS with Dockerization, Jenkins CI/CD, ECR, ArgoCD GitOps, ALB ingress, Kubernetes health probes, CloudWatch visibility, rollback planning, and production handover.",
+   "h1": "Smart Building Management Platform - On-Prem to AWS EKS Migration",
+   "eyebrow": "Portfolio Project 01",
+   "meta": [
+    [
+     "Role",
+     "AWS DevOps Engineer"
+    ],
+    [
+     "Availability",
+     "Public-safe case study"
+    ],
+    [
+     "Focus",
+     "Reliability, automation, handover"
+    ]
+   ],
+   "downloads": [
+    "downloads/01-smart-building-eks-migration-poc.pdf",
+    "downloads/01-smart-building-eks-migration-poc.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "On-Prem to AWS EKS Migration",
+     "tags": [
+      "AWS EKS",
+      "Kubernetes",
+      "Docker",
+      "Amazon ECR",
+      "ALB",
+      "AWS Load Balancer Controller",
+      "Jenkins",
+      "ArgoCD",
+      "CloudWatch",
+      "Scala",
+      "Node.js",
+      "Java",
+      "Angular"
+     ],
+     "html": "<p>Full enterprise migration from self-managed hosting to AWS EKS with Dockerization, Jenkins CI/CD, ECR, ArgoCD GitOps, ALB ingress, Kubernetes health probes, CloudWatch visibility, rollback planning, and production handover.</p>\n          <p>Public-safe portfolio project. Real client names, internal project names, credentials, private URLs, IP addresses, account IDs, and organization-owned source code are intentionally excluded.</p>",
+     "code": ""
+    },
+    {
+     "id": "business-problem",
+     "title": "Business Problem",
+     "tags": [],
+     "html": "<p>The platform had multiple Scala, Node.js, Java, and Angular services running outside a consistent cloud-native deployment model. Releases required stronger repeatability, health validation, observability, and support documentation before the workload could be treated as production-ready on Kubernetes.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "responsibilities",
+     "title": "My Responsibilities",
+     "tags": [],
+     "html": "<ul><li>Owned the DevOps migration path from self-managed deployment patterns to AWS EKS delivery workflows.</li><li>Created and documented Dockerfile patterns for Scala, Node.js, Java, and Angular workloads.</li><li>Built Jenkins pipeline stages for checkout, build, image tagging, Amazon ECR publishing, and deployment handoff.</li><li>Defined Kubernetes deployment, service, ingress, ConfigMap/Secret reference, liveness probe, and readiness probe patterns.</li><li>Documented ArgoCD GitOps sync, ALB ingress routing, CloudWatch validation, rollback steps, and support handover.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "Implementation",
+     "tags": [],
+     "html": "<ul><li>Separated application build concerns from runtime configuration so images could move across environments predictably.</li><li>Standardized readiness behavior so traffic is routed only to pods that can serve requests.</li><li>Introduced liveness checks to recover stuck application processes without manual intervention.</li><li>Aligned image promotion through ECR with a GitOps deployment flow for controlled Kubernetes changes.</li><li>Captured operational runbooks for deployment verification, logs, rollback, and KT.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "challenges",
+     "title": "Challenges",
+     "tags": [],
+     "html": "<ul><li>Different application stacks had different health endpoint behavior.</li><li>Service startup timing had to be respected before routing production traffic.</li><li>Deployment ownership needed to move from manual knowledge to documented, repeatable workflows.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "solution",
+     "title": "Solution",
+     "tags": [],
+     "html": "<p>The solution combined automation, clear infrastructure boundaries, operational validation, and documentation-first handover. The design focuses on traceable releases, least-privilege access, predictable runtime behavior, and observable production systems.</p>",
+     "code": ""
+    },
+    {
+     "id": "code",
+     "title": "Code Snippet",
+     "tags": [],
+     "html": "<p>Representative public-safe snippet showing the type of implementation pattern used.</p><pre><code>apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: application-service\nspec:\n  template:\n    spec:\n      containers:\n        - name: app\n          image: account-id.dkr.ecr.region.amazonaws.com/app:release-tag\n          readinessProbe:\n            httpGet:\n              path: /health/ready\n              port: 8080\n            initialDelaySeconds: 20\n            periodSeconds: 10\n          livenessProbe:\n            httpGet:\n              path: /health/live\n              port: 8080\n            initialDelaySeconds: 45\n            periodSeconds: 20</code></pre>",
+     "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: application-service\nspec:\n  template:\n    spec:\n      containers:\n        - name: app\n          image: account-id.dkr.ecr.region.amazonaws.com/app:release-tag\n          readinessProbe:\n            httpGet:\n              path: /health/ready\n              port: 8080\n            initialDelaySeconds: 20\n            periodSeconds: 10\n          livenessProbe:\n            httpGet:\n              path: /health/live\n              port: 8080\n            initialDelaySeconds: 45\n            periodSeconds: 20"
+    },
+    {
+     "id": "deployment-flow",
+     "title": "Deployment Flow",
+     "tags": [],
+     "html": "<ol><li><p>Discovery and target architecture</p></li><li><p>Dockerization</p></li><li><p>CI/CD and ECR flow</p></li><li><p>Kubernetes manifests and ALB ingress</p></li><li><p>Health checks, monitoring, rollback, handover</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation",
+     "tags": [],
+     "html": "<ul><li>Verified deployment health before routing user traffic.</li><li>Reviewed logs, metrics, events, and runtime configuration.</li><li>Documented rollback and post-deployment checks for support teams.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "monitoring-security",
+     "title": "Monitoring and Security",
+     "tags": [],
+     "html": "<ul><li>Monitoring focused on logs, runtime status, health checks, alarms, and deployment evidence.</li><li>Security guidance covered IAM roles, security groups, secrets handling, and private network boundaries where applicable.</li><li>Operational notes included backup, restore, rollback, and incident response expectations.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "outcome",
+     "title": "Outcome and Impact",
+     "tags": [],
+     "html": "<ul><li>Improved release repeatability through containerized builds and GitOps deployment control.</li><li>Improved Kubernetes stability through liveness and readiness probes.</li><li>Improved support readiness through CloudWatch checks, rollback documentation, and handover notes.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "lessons",
+     "title": "Lessons Learned",
+     "tags": [],
+     "html": "<ul><li>Reliable DevOps delivery depends on validation, not only deployment automation.</li><li>Runbooks and handover notes reduce operational risk during production support.</li><li>Health checks, logs, access boundaries, and rollback steps should be designed before go-live.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "incident-experience",
+     "title": "Related Incident Experience",
+     "tags": [],
+     "html": "<ul><li>Kubernetes deployment issue</li><li>Storage lifecycle recovery</li><li>Service startup failure</li><li>Pipeline rollback</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "screenshots",
+     "title": "Pipeline Screenshots Placeholder",
+     "tags": [],
+     "html": "Jenkins pipeline evidence placeholderCloudWatch dashboard placeholderDeployment validation placeholder",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "project-pocs/02-smart-building-cicd-modernization-poc.html",
+   "title": "Smart Building Management Platform - CI/CD Modernization and Release Control",
+   "description": "Modernized build and release workflows around Jenkins, AWS-native CI/CD concepts, Docker image publishing, ECR, artifacts, IAM, CloudWatch logs, approvals, and rollback-aware handover.",
+   "h1": "Smart Building Management Platform - CI/CD Modernization and Release Control",
+   "eyebrow": "Portfolio Project 02",
+   "meta": [
+    [
+     "Role",
+     "AWS DevOps Engineer"
+    ],
+    [
+     "Availability",
+     "Public-safe case study"
+    ],
+    [
+     "Focus",
+     "Reliability, automation, handover"
+    ]
+   ],
+   "downloads": [
+    "downloads/02-smart-building-cicd-modernization-poc.pdf",
+    "downloads/02-smart-building-cicd-modernization-poc.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "CI/CD Modernization and Release Control",
+     "tags": [
+      "Jenkins",
+      "AWS CodePipeline",
+      "AWS CodeBuild",
+      "Docker",
+      "Amazon ECR",
+      "Amazon S3",
+      "IAM",
+      "CloudWatch",
+      "Git",
+      "Kubernetes"
+     ],
+     "html": "<p>Modernized build and release workflows around Jenkins, AWS-native CI/CD concepts, Docker image publishing, ECR, artifacts, IAM, CloudWatch logs, approvals, and rollback-aware handover.</p>\n          <p>Public-safe portfolio project. Real client names, internal project names, credentials, private URLs, IP addresses, account IDs, and organization-owned source code are intentionally excluded.</p>",
+     "code": ""
+    },
+    {
+     "id": "business-problem",
+     "title": "Business Problem",
+     "tags": [],
+     "html": "<p>Release activities depended heavily on manual coordination and undocumented pipeline behavior. The team needed clearer build visibility, repeatable artifact handling, safer image promotion, and a migration path toward AWS-native CI/CD controls.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "responsibilities",
+     "title": "My Responsibilities",
+     "tags": [],
+     "html": "<ul><li>Mapped existing Jenkins release behavior and documented ownership boundaries.</li><li>Designed CodePipeline and CodeBuild-oriented stages for future AWS-native automation.</li><li>Documented Docker image tagging, ECR publishing, artifact handling, IAM roles, and CloudWatch log review.</li><li>Prepared deployment validation and rollback notes for release support.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "Implementation",
+     "tags": [],
+     "html": "<ul><li>Separated build, test, image publish, and deploy concerns into reviewable stages.</li><li>Defined release metadata conventions so deployments could be traced to a commit and image tag.</li><li>Captured workflow output and operational notes for troubleshooting failed deployments.</li><li>Aligned IAM permissions with least-privilege pipeline responsibilities.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "challenges",
+     "title": "Challenges",
+     "tags": [],
+     "html": "<ul><li>Existing release knowledge was distributed across people and pipelines.</li><li>Build logs and deployment evidence needed to be easier to review.</li><li>Pipeline design had to support both current Jenkins use and future AWS-native services.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "solution",
+     "title": "Solution",
+     "tags": [],
+     "html": "<p>The solution combined automation, clear infrastructure boundaries, operational validation, and documentation-first handover. The design focuses on traceable releases, least-privilege access, predictable runtime behavior, and observable production systems.</p>",
+     "code": ""
+    },
+    {
+     "id": "code",
+     "title": "Code Snippet",
+     "tags": [],
+     "html": "<p>Representative public-safe snippet showing the type of implementation pattern used.</p><pre><code>pipeline {\n  agent any\n  stages {\n    stage('Build') { steps { sh 'docker build -t app:${BUILD_NUMBER} .' } }\n    stage('Publish') { steps { sh 'docker push ${ECR_REPOSITORY}:app-${BUILD_NUMBER}' } }\n    stage('Deploy') { steps { sh 'kubectl rollout status deployment/application-service' } }\n  }\n  post {\n    failure { sh './scripts/collect-deployment-diagnostics.sh' }\n  }\n}</code></pre>",
+     "code": "pipeline {\n  agent any\n  stages {\n    stage('Build') { steps { sh 'docker build -t app:${BUILD_NUMBER} .' } }\n    stage('Publish') { steps { sh 'docker push ${ECR_REPOSITORY}:app-${BUILD_NUMBER}' } }\n    stage('Deploy') { steps { sh 'kubectl rollout status deployment/application-service' } }\n  }\n  post {\n    failure { sh './scripts/collect-deployment-diagnostics.sh' }\n  }\n}"
+    },
+    {
+     "id": "deployment-flow",
+     "title": "Deployment Flow",
+     "tags": [],
+     "html": "<ol><li><p>Pipeline discovery</p></li><li><p>Build and artifact mapping</p></li><li><p>IAM and logging design</p></li><li><p>Release validation</p></li><li><p>Handover documentation</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation",
+     "tags": [],
+     "html": "<ul><li>Verified deployment health before routing user traffic.</li><li>Reviewed logs, metrics, events, and runtime configuration.</li><li>Documented rollback and post-deployment checks for support teams.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "monitoring-security",
+     "title": "Monitoring and Security",
+     "tags": [],
+     "html": "<ul><li>Monitoring focused on logs, runtime status, health checks, alarms, and deployment evidence.</li><li>Security guidance covered IAM roles, security groups, secrets handling, and private network boundaries where applicable.</li><li>Operational notes included backup, restore, rollback, and incident response expectations.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "outcome",
+     "title": "Outcome and Impact",
+     "tags": [],
+     "html": "<ul><li>Created a clear migration path from Jenkins-heavy release workflows to structured AWS CI/CD.</li><li>Improved deployment traceability through image tagging and artifact documentation.</li><li>Reduced release dependency on undocumented manual steps.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "lessons",
+     "title": "Lessons Learned",
+     "tags": [],
+     "html": "<ul><li>Reliable DevOps delivery depends on validation, not only deployment automation.</li><li>Runbooks and handover notes reduce operational risk during production support.</li><li>Health checks, logs, access boundaries, and rollback steps should be designed before go-live.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "incident-experience",
+     "title": "Related Incident Experience",
+     "tags": [],
+     "html": "<ul><li>Kubernetes deployment issue</li><li>Storage lifecycle recovery</li><li>Service startup failure</li><li>Pipeline rollback</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "screenshots",
+     "title": "Pipeline Screenshots Placeholder",
+     "tags": [],
+     "html": "Jenkins pipeline evidence placeholderCloudWatch dashboard placeholderDeployment validation placeholder",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "project-pocs/03-smart-building-monitoring-backup-poc.html",
+   "title": "Smart Building Management Platform - Monitoring, Backup and Cost Optimization",
+   "description": "Operational reliability work covering CloudWatch, backup planning, EBS snapshot concepts, log retention, S3 lifecycle, restore validation, Elasticsearch/MongoDB notes, and incident runbooks.",
+   "h1": "Smart Building Management Platform - Monitoring, Backup and Cost Optimization",
+   "eyebrow": "Portfolio Project 03",
+   "meta": [
+    [
+     "Role",
+     "AWS DevOps Engineer"
+    ],
+    [
+     "Availability",
+     "Public-safe case study"
+    ],
+    [
+     "Focus",
+     "Reliability, automation, handover"
+    ]
+   ],
+   "downloads": [
+    "downloads/03-smart-building-monitoring-backup-poc.pdf",
+    "downloads/03-smart-building-monitoring-backup-poc.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Monitoring, Backup and Cost Optimization",
+     "tags": [
+      "AWS CloudWatch",
+      "Amazon S3",
+      "EBS Snapshots",
+      "Jenkins",
+      "Kubernetes PV",
+      "Elasticsearch",
+      "MongoDB",
+      "Linux",
+      "Shell Scripting"
+     ],
+     "html": "<p>Operational reliability work covering CloudWatch, backup planning, EBS snapshot concepts, log retention, S3 lifecycle, restore validation, Elasticsearch/MongoDB notes, and incident runbooks.</p>\n          <p>Public-safe portfolio project. Real client names, internal project names, credentials, private URLs, IP addresses, account IDs, and organization-owned source code are intentionally excluded.</p>",
+     "code": ""
+    },
+    {
+     "id": "business-problem",
+     "title": "Business Problem",
+     "tags": [],
+     "html": "<p>Monitoring, backup, recovery, and cost controls needed clearer ownership and repeatable runbooks. Operational teams required better visibility into logs, alarms, restore steps, and recurring support activities.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "responsibilities",
+     "title": "My Responsibilities",
+     "tags": [],
+     "html": "<ul><li>Documented CloudWatch log review, metrics, alarms, and notification practices.</li><li>Prepared backup and restore notes for Jenkins, persistent volumes, Elasticsearch, and MongoDB concepts.</li><li>Defined retention and lifecycle guidance to reduce avoidable storage and log cost.</li><li>Created support runbooks for recurring investigation and recovery scenarios.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "Implementation",
+     "tags": [],
+     "html": "<ul><li>Mapped critical services to observable logs and metrics.</li><li>Defined backup checkpoints and restore validation steps.</li><li>Added retention guidance for logs and object storage.</li><li>Documented escalation and handover flow for support teams.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "challenges",
+     "title": "Challenges",
+     "tags": [],
+     "html": "<ul><li>Different services had different backup and restore expectations.</li><li>Log growth needed cost-aware retention without losing useful support data.</li><li>Operational steps needed to be usable during production pressure.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "solution",
+     "title": "Solution",
+     "tags": [],
+     "html": "<p>The solution combined automation, clear infrastructure boundaries, operational validation, and documentation-first handover. The design focuses on traceable releases, least-privilege access, predictable runtime behavior, and observable production systems.</p>",
+     "code": ""
+    },
+    {
+     "id": "code",
+     "title": "Code Snippet",
+     "tags": [],
+     "html": "<p>Representative public-safe snippet showing the type of implementation pattern used.</p><pre><code>#!/usr/bin/env bash\nset -euo pipefail\nbackup_dir=\"/backup/$(date +%Y%m%d-%H%M%S)\"\nmkdir -p \"$backup_dir\"\necho \"Collecting service health, logs, and backup evidence into $backup_dir\"\nkubectl get pods -A &gt; \"$backup_dir/pods.txt\"\nkubectl get events -A --sort-by=.lastTimestamp &gt; \"$backup_dir/events.txt\"</code></pre>",
+     "code": "#!/usr/bin/env bash\nset -euo pipefail\nbackup_dir=\"/backup/$(date +%Y%m%d-%H%M%S)\"\nmkdir -p \"$backup_dir\"\necho \"Collecting service health, logs, and backup evidence into $backup_dir\"\nkubectl get pods -A > \"$backup_dir/pods.txt\"\nkubectl get events -A --sort-by=.lastTimestamp > \"$backup_dir/events.txt\""
+    },
+    {
+     "id": "deployment-flow",
+     "title": "Deployment Flow",
+     "tags": [],
+     "html": "<ol><li><p>Monitoring review</p></li><li><p>Backup inventory</p></li><li><p>Retention planning</p></li><li><p>Restore validation</p></li><li><p>Runbook handover</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation",
+     "tags": [],
+     "html": "<ul><li>Verified deployment health before routing user traffic.</li><li>Reviewed logs, metrics, events, and runtime configuration.</li><li>Documented rollback and post-deployment checks for support teams.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "monitoring-security",
+     "title": "Monitoring and Security",
+     "tags": [],
+     "html": "<ul><li>Monitoring focused on logs, runtime status, health checks, alarms, and deployment evidence.</li><li>Security guidance covered IAM roles, security groups, secrets handling, and private network boundaries where applicable.</li><li>Operational notes included backup, restore, rollback, and incident response expectations.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "outcome",
+     "title": "Outcome and Impact",
+     "tags": [],
+     "html": "<ul><li>Improved recovery confidence through restore validation documentation.</li><li>Improved support speed through structured CloudWatch and runbook guidance.</li><li>Reduced operational ambiguity around backup ownership and retention.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "lessons",
+     "title": "Lessons Learned",
+     "tags": [],
+     "html": "<ul><li>Reliable DevOps delivery depends on validation, not only deployment automation.</li><li>Runbooks and handover notes reduce operational risk during production support.</li><li>Health checks, logs, access boundaries, and rollback steps should be designed before go-live.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "incident-experience",
+     "title": "Related Incident Experience",
+     "tags": [],
+     "html": "<ul><li>Kubernetes deployment issue</li><li>Storage lifecycle recovery</li><li>Service startup failure</li><li>Pipeline rollback</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "screenshots",
+     "title": "Pipeline Screenshots Placeholder",
+     "tags": [],
+     "html": "Jenkins pipeline evidence placeholderCloudWatch dashboard placeholderDeployment validation placeholder",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "project-pocs/04-iot-healthcare-ecs-migration-poc.html",
+   "title": "IoT Healthcare Platform - AWS ECS/Fargate Migration and Cloud Operations",
+   "description": "AWS migration and operations design using ECS/Fargate, ALB, ECR, S3, CloudFront, Route 53, WAF, Secrets Manager, CloudWatch, RDS PostgreSQL, DocumentDB, Redis, and production handover documentation.",
+   "h1": "IoT Healthcare Platform - AWS ECS/Fargate Migration and Cloud Operations",
+   "eyebrow": "Portfolio Project 04",
+   "meta": [
+    [
+     "Role",
+     "AWS DevOps Engineer"
+    ],
+    [
+     "Availability",
+     "Public-safe case study"
+    ],
+    [
+     "Focus",
+     "Reliability, automation, handover"
+    ]
+   ],
+   "downloads": [
+    "downloads/04-iot-healthcare-ecs-migration-poc.pdf",
+    "downloads/04-iot-healthcare-ecs-migration-poc.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "AWS ECS/Fargate Migration and Cloud Operations",
+     "tags": [
+      "AWS ECS/Fargate",
+      "Amazon ECR",
+      "ALB",
+      "S3",
+      "CloudFront",
+      "Route 53",
+      "AWS WAF",
+      "Secrets Manager",
+      "CloudWatch",
+      "RDS PostgreSQL",
+      "DocumentDB",
+      "ElastiCache Redis"
+     ],
+     "html": "<p>AWS migration and operations design using ECS/Fargate, ALB, ECR, S3, CloudFront, Route 53, WAF, Secrets Manager, CloudWatch, RDS PostgreSQL, DocumentDB, Redis, and production handover documentation.</p>\n          <p>Public-safe portfolio project. Real client names, internal project names, credentials, private URLs, IP addresses, account IDs, and organization-owned source code are intentionally excluded.</p>",
+     "code": ""
+    },
+    {
+     "id": "business-problem",
+     "title": "Business Problem",
+     "tags": [],
+     "html": "<p>The platform needed a structured AWS migration path with secure networking, container deployment, managed data services, monitoring, disaster recovery thinking, and operational handover.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "responsibilities",
+     "title": "My Responsibilities",
+     "tags": [],
+     "html": "<ul><li>Planned ECS/Fargate hosting patterns for backend services.</li><li>Documented VPC, public/private subnet, ALB, Route 53, CloudFront, WAF, ECR, S3, and Secrets Manager usage.</li><li>Prepared database connectivity and migration notes for managed AWS data services.</li><li>Defined CI/CD, environment configuration, monitoring, DR, and decommission handover documentation.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "Implementation",
+     "tags": [],
+     "html": "<ul><li>Used ALB for service entry and private subnets for containerized workloads.</li><li>Designed secrets and configuration handling around managed AWS services.</li><li>Mapped frontend delivery through S3 and CloudFront where applicable.</li><li>Captured CloudWatch log and metric review steps for production support.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "challenges",
+     "title": "Challenges",
+     "tags": [],
+     "html": "<ul><li>Migration planning had to balance security, cost, operations, and future scaling.</li><li>Multiple managed data services required clear ownership and connectivity rules.</li><li>Production support needed documentation beyond the initial deployment.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "solution",
+     "title": "Solution",
+     "tags": [],
+     "html": "<p>The solution combined automation, clear infrastructure boundaries, operational validation, and documentation-first handover. The design focuses on traceable releases, least-privilege access, predictable runtime behavior, and observable production systems.</p>",
+     "code": ""
+    },
+    {
+     "id": "code",
+     "title": "Code Snippet",
+     "tags": [],
+     "html": "<p>Representative public-safe snippet showing the type of implementation pattern used.</p><pre><code>resource \"aws_security_group_rule\" \"rds_from_ecs\" {\n  type                     = \"ingress\"\n  from_port                = 5432\n  to_port                  = 5432\n  protocol                 = \"tcp\"\n  security_group_id        = aws_security_group.rds.id\n  source_security_group_id = aws_security_group.ecs_tasks.id\n}</code></pre>",
+     "code": "resource \"aws_security_group_rule\" \"rds_from_ecs\" {\n  type                     = \"ingress\"\n  from_port                = 5432\n  to_port                  = 5432\n  protocol                 = \"tcp\"\n  security_group_id        = aws_security_group.rds.id\n  source_security_group_id = aws_security_group.ecs_tasks.id\n}"
+    },
+    {
+     "id": "deployment-flow",
+     "title": "Deployment Flow",
+     "tags": [],
+     "html": "<ol><li><p>AWS foundation planning</p></li><li><p>Container runtime design</p></li><li><p>Data service mapping</p></li><li><p>CI/CD and monitoring</p></li><li><p>DR and handover</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation",
+     "tags": [],
+     "html": "<ul><li>Verified deployment health before routing user traffic.</li><li>Reviewed logs, metrics, events, and runtime configuration.</li><li>Documented rollback and post-deployment checks for support teams.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "monitoring-security",
+     "title": "Monitoring and Security",
+     "tags": [],
+     "html": "<ul><li>Monitoring focused on logs, runtime status, health checks, alarms, and deployment evidence.</li><li>Security guidance covered IAM roles, security groups, secrets handling, and private network boundaries where applicable.</li><li>Operational notes included backup, restore, rollback, and incident response expectations.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "outcome",
+     "title": "Outcome and Impact",
+     "tags": [],
+     "html": "<ul><li>Produced a clear AWS migration and support model.</li><li>Improved security posture through private networking and managed secrets patterns.</li><li>Improved operational clarity for monitoring, DR, and handover.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "lessons",
+     "title": "Lessons Learned",
+     "tags": [],
+     "html": "<ul><li>Reliable DevOps delivery depends on validation, not only deployment automation.</li><li>Runbooks and handover notes reduce operational risk during production support.</li><li>Health checks, logs, access boundaries, and rollback steps should be designed before go-live.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "incident-experience",
+     "title": "Related Incident Experience",
+     "tags": [],
+     "html": "<ul><li>Kubernetes deployment issue</li><li>Storage lifecycle recovery</li><li>Service startup failure</li><li>Pipeline rollback</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "screenshots",
+     "title": "Pipeline Screenshots Placeholder",
+     "tags": [],
+     "html": "Jenkins pipeline evidence placeholderCloudWatch dashboard placeholderDeployment validation placeholder",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "project-pocs/05-fitness-wellness-windows-iis-poc.html",
+   "title": "Fitness and Wellness Application - Windows IIS and AWS Hybrid Deployment",
+   "description": "Hybrid deployment support for Windows Server, IIS, .NET hosting, WordPress, CloudWatch monitoring, database backup planning, deployment validation, PowerShell automation, and rollback documentation.",
+   "h1": "Fitness and Wellness Application - Windows IIS and AWS Hybrid Deployment",
+   "eyebrow": "Portfolio Project 05",
+   "meta": [
+    [
+     "Role",
+     "AWS DevOps Engineer"
+    ],
+    [
+     "Availability",
+     "Public-safe case study"
+    ],
+    [
+     "Focus",
+     "Reliability, automation, handover"
+    ]
+   ],
+   "downloads": [
+    "downloads/05-fitness-wellness-windows-iis-poc.pdf",
+    "downloads/05-fitness-wellness-windows-iis-poc.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Windows IIS and AWS Hybrid Deployment",
+     "tags": [
+      "AWS EC2",
+      "Windows Server",
+      "IIS",
+      ".NET",
+      "WordPress",
+      "CloudWatch",
+      "S3",
+      "PowerShell",
+      "SQL Server/MySQL"
+     ],
+     "html": "<p>Hybrid deployment support for Windows Server, IIS, .NET hosting, WordPress, CloudWatch monitoring, database backup planning, deployment validation, PowerShell automation, and rollback documentation.</p>\n          <p>Public-safe portfolio project. Real client names, internal project names, credentials, private URLs, IP addresses, account IDs, and organization-owned source code are intentionally excluded.</p>",
+     "code": ""
+    },
+    {
+     "id": "business-problem",
+     "title": "Business Problem",
+     "tags": [],
+     "html": "<p>The application needed a reliable Windows/IIS hosting model with clear deployment, monitoring, backup, validation, and rollback steps that could be followed consistently during support activities.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "responsibilities",
+     "title": "My Responsibilities",
+     "tags": [],
+     "html": "<ul><li>Documented Windows Server, IIS site, application pool, .NET hosting, and WordPress hosting setup.</li><li>Prepared CloudWatch dashboard and monitoring documentation for server-level visibility.</li><li>Documented database backup, data transfer estimation, and deployment validation steps.</li><li>Created PowerShell-oriented operational notes and rollback guidance.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "Implementation",
+     "tags": [],
+     "html": "<ul><li>Separated IIS configuration, application deployment, and operational validation steps.</li><li>Defined backup and rollback checkpoints before production changes.</li><li>Captured monitoring signals for CPU, memory, disk, service status, and application availability.</li><li>Documented reusable deployment flow for support and KT.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "challenges",
+     "title": "Challenges",
+     "tags": [],
+     "html": "<ul><li>Windows/IIS operations required clear step-by-step validation.</li><li>Application and website hosting had to be documented without exposing private infrastructure details.</li><li>Rollback steps needed to be simple enough for production support.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "solution",
+     "title": "Solution",
+     "tags": [],
+     "html": "<p>The solution combined automation, clear infrastructure boundaries, operational validation, and documentation-first handover. The design focuses on traceable releases, least-privilege access, predictable runtime behavior, and observable production systems.</p>",
+     "code": ""
+    },
+    {
+     "id": "code",
+     "title": "Code Snippet",
+     "tags": [],
+     "html": "<p>Representative public-safe snippet showing the type of implementation pattern used.</p><pre><code>Get-Service W3SVC\nTest-NetConnection -ComputerName localhost -Port 80\nRestart-WebAppPool -Name \"ApplicationPoolName\"\nGet-EventLog -LogName Application -Newest 20</code></pre>",
+     "code": "Get-Service W3SVC\nTest-NetConnection -ComputerName localhost -Port 80\nRestart-WebAppPool -Name \"ApplicationPoolName\"\nGet-EventLog -LogName Application -Newest 20"
+    },
+    {
+     "id": "deployment-flow",
+     "title": "Deployment Flow",
+     "tags": [],
+     "html": "<ol><li><p>Server setup review</p></li><li><p>IIS and application hosting</p></li><li><p>Monitoring setup</p></li><li><p>Backup planning</p></li><li><p>Deployment runbook</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation",
+     "tags": [],
+     "html": "<ul><li>Verified deployment health before routing user traffic.</li><li>Reviewed logs, metrics, events, and runtime configuration.</li><li>Documented rollback and post-deployment checks for support teams.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "monitoring-security",
+     "title": "Monitoring and Security",
+     "tags": [],
+     "html": "<ul><li>Monitoring focused on logs, runtime status, health checks, alarms, and deployment evidence.</li><li>Security guidance covered IAM roles, security groups, secrets handling, and private network boundaries where applicable.</li><li>Operational notes included backup, restore, rollback, and incident response expectations.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "outcome",
+     "title": "Outcome and Impact",
+     "tags": [],
+     "html": "<ul><li>Improved deployment consistency for Windows/IIS workloads.</li><li>Improved monitoring and backup readiness.</li><li>Reduced support dependency on informal server knowledge.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "lessons",
+     "title": "Lessons Learned",
+     "tags": [],
+     "html": "<ul><li>Reliable DevOps delivery depends on validation, not only deployment automation.</li><li>Runbooks and handover notes reduce operational risk during production support.</li><li>Health checks, logs, access boundaries, and rollback steps should be designed before go-live.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "incident-experience",
+     "title": "Related Incident Experience",
+     "tags": [],
+     "html": "<ul><li>Kubernetes deployment issue</li><li>Storage lifecycle recovery</li><li>Service startup failure</li><li>Pipeline rollback</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "screenshots",
+     "title": "Pipeline Screenshots Placeholder",
+     "tags": [],
+     "html": "Jenkins pipeline evidence placeholderCloudWatch dashboard placeholderDeployment validation placeholder",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "project-pocs/06-enterprise-automation-iac-monitoring-poc.html",
+   "title": "Enterprise Automation Platform - Infrastructure as Code and Monitoring Automation",
+   "description": "Infrastructure provisioning, configuration management, Jenkins administration, Helm packaging, ELK/Elasticsearch dashboards, Kubernetes deployment support, and shell automation across Dev, QA, and Stage environments.",
+   "h1": "Enterprise Automation Platform - Infrastructure as Code and Monitoring Automation",
+   "eyebrow": "Portfolio Project 06",
+   "meta": [
+    [
+     "Role",
+     "AWS DevOps Engineer"
+    ],
+    [
+     "Availability",
+     "Public-safe case study"
+    ],
+    [
+     "Focus",
+     "Reliability, automation, handover"
+    ]
+   ],
+   "downloads": [
+    "downloads/06-enterprise-automation-iac-monitoring-poc.pdf",
+    "downloads/06-enterprise-automation-iac-monitoring-poc.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Infrastructure as Code and Monitoring Automation",
+     "tags": [
+      "Terraform",
+      "Ansible",
+      "Jenkins",
+      "Linux",
+      "AWS",
+      "Git",
+      "GitHub",
+      "Helm",
+      "Kubernetes",
+      "ELK",
+      "Elasticsearch",
+      "Shell Scripting"
+     ],
+     "html": "<p>Infrastructure provisioning, configuration management, Jenkins administration, Helm packaging, ELK/Elasticsearch dashboards, Kubernetes deployment support, and shell automation across Dev, QA, and Stage environments.</p>\n          <p>Public-safe portfolio project. Real client names, internal project names, credentials, private URLs, IP addresses, account IDs, and organization-owned source code are intentionally excluded.</p>",
+     "code": ""
+    },
+    {
+     "id": "business-problem",
+     "title": "Business Problem",
+     "tags": [],
+     "html": "<p>Infrastructure and environment operations needed repeatability, clearer configuration management, stronger CI administration, better dashboards, and automation for recurring operational work.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "responsibilities",
+     "title": "My Responsibilities",
+     "tags": [],
+     "html": "<ul><li>Automated infrastructure provisioning across Dev, QA, and Stage using Terraform patterns.</li><li>Used Ansible for configuration management, package handling, application setup, and operational commands.</li><li>Installed, configured, and administered Jenkins CI on Linux machines.</li><li>Created dashboards and reporting views with ELK/Elasticsearch concepts.</li><li>Built Helm packaging and shell automation for microservice delivery and support tasks.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "Implementation",
+     "tags": [],
+     "html": "<ul><li>Separated environment variables and infrastructure parameters across non-production stages.</li><li>Used configuration automation to reduce manual server drift.</li><li>Created pipeline and monitoring documentation for repeatable operations.</li><li>Packaged microservice deployment concepts through Helm patterns.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "challenges",
+     "title": "Challenges",
+     "tags": [],
+     "html": "<ul><li>Environment differences needed to be controlled without slowing delivery.</li><li>Jenkins administration and monitoring visibility needed consistent operational ownership.</li><li>Manual operational commands needed automation and documentation.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "solution",
+     "title": "Solution",
+     "tags": [],
+     "html": "<p>The solution combined automation, clear infrastructure boundaries, operational validation, and documentation-first handover. The design focuses on traceable releases, least-privilege access, predictable runtime behavior, and observable production systems.</p>",
+     "code": ""
+    },
+    {
+     "id": "code",
+     "title": "Code Snippet",
+     "tags": [],
+     "html": "<p>Representative public-safe snippet showing the type of implementation pattern used.</p><pre><code>terraform fmt -recursive\nterraform init\nterraform validate\nterraform plan -var-file=\"dev.tfvars\"\nansible-playbook -i inventories/dev site.yml --check</code></pre>",
+     "code": "terraform fmt -recursive\nterraform init\nterraform validate\nterraform plan -var-file=\"dev.tfvars\"\nansible-playbook -i inventories/dev site.yml --check"
+    },
+    {
+     "id": "deployment-flow",
+     "title": "Deployment Flow",
+     "tags": [],
+     "html": "<ol><li><p>Environment review</p></li><li><p>Terraform and Ansible patterns</p></li><li><p>Jenkins administration</p></li><li><p>Monitoring dashboards</p></li><li><p>Automation handover</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation",
+     "tags": [],
+     "html": "<ul><li>Verified deployment health before routing user traffic.</li><li>Reviewed logs, metrics, events, and runtime configuration.</li><li>Documented rollback and post-deployment checks for support teams.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "monitoring-security",
+     "title": "Monitoring and Security",
+     "tags": [],
+     "html": "<ul><li>Monitoring focused on logs, runtime status, health checks, alarms, and deployment evidence.</li><li>Security guidance covered IAM roles, security groups, secrets handling, and private network boundaries where applicable.</li><li>Operational notes included backup, restore, rollback, and incident response expectations.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "outcome",
+     "title": "Outcome and Impact",
+     "tags": [],
+     "html": "<ul><li>Improved environment repeatability and CI execution consistency.</li><li>Improved operational visibility through dashboard and log practices.</li><li>Reduced manual effort through reusable automation scripts.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "lessons",
+     "title": "Lessons Learned",
+     "tags": [],
+     "html": "<ul><li>Reliable DevOps delivery depends on validation, not only deployment automation.</li><li>Runbooks and handover notes reduce operational risk during production support.</li><li>Health checks, logs, access boundaries, and rollback steps should be designed before go-live.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "incident-experience",
+     "title": "Related Incident Experience",
+     "tags": [],
+     "html": "<ul><li>Kubernetes deployment issue</li><li>Storage lifecycle recovery</li><li>Service startup failure</li><li>Pipeline rollback</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "screenshots",
+     "title": "Pipeline Screenshots Placeholder",
+     "tags": [],
+     "html": "Jenkins pipeline evidence placeholderCloudWatch dashboard placeholderDeployment validation placeholder",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "project-pocs/07-digital-media-kubernetes-monitoring-poc.html",
+   "title": "Digital Media Platform - Kubernetes Monitoring and Release Support",
+   "description": "Production support and delivery experience around Kubernetes operations, Jenkins master-agent optimization, GitHub repository maintenance, S3 backups, Terraform backend versioning, Prometheus, Grafana, and release support.",
+   "h1": "Digital Media Platform - Kubernetes Monitoring and Release Support",
+   "eyebrow": "Portfolio Project 07",
+   "meta": [
+    [
+     "Role",
+     "AWS DevOps Engineer"
+    ],
+    [
+     "Availability",
+     "Public-safe case study"
+    ],
+    [
+     "Focus",
+     "Reliability, automation, handover"
+    ]
+   ],
+   "downloads": [
+    "downloads/07-digital-media-kubernetes-monitoring-poc.pdf",
+    "downloads/07-digital-media-kubernetes-monitoring-poc.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Kubernetes Monitoring and Release Support",
+     "tags": [
+      "AWS S3",
+      "Terraform",
+      "Jenkins",
+      "GitHub",
+      "Kubernetes",
+      "Docker",
+      "Prometheus",
+      "Grafana",
+      "CI/CD",
+      "Linux"
+     ],
+     "html": "<p>Production support and delivery experience around Kubernetes operations, Jenkins master-agent optimization, GitHub repository maintenance, S3 backups, Terraform backend versioning, Prometheus, Grafana, and release support.</p>\n          <p>Public-safe portfolio project. Real client names, internal project names, credentials, private URLs, IP addresses, account IDs, and organization-owned source code are intentionally excluded.</p>",
+     "code": ""
+    },
+    {
+     "id": "business-problem",
+     "title": "Business Problem",
+     "tags": [],
+     "html": "<p>The platform needed reliable release support, monitoring visibility, S3-based backup handling, Jenkins performance improvements, repository maintenance, and Kubernetes operational readiness.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "responsibilities",
+     "title": "My Responsibilities",
+     "tags": [],
+     "html": "<ul><li>Supported application availability and performance improvement activities.</li><li>Monitored build machines, deployment machines, and application environments using Prometheus and Grafana.</li><li>Created S3 bucket patterns for files and backup storage.</li><li>Supported Terraform backend versioning concepts and GitHub repository maintenance.</li><li>Improved Jenkins execution through master-agent structure and release support practices.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "Implementation",
+     "tags": [],
+     "html": "<ul><li>Mapped build and deployment health into operational dashboards.</li><li>Documented S3 backup/storage use and release support checks.</li><li>Improved Jenkins workload distribution through agent-based execution.</li><li>Supported Kubernetes orchestration for Dockerized workloads.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "challenges",
+     "title": "Challenges",
+     "tags": [],
+     "html": "<ul><li>Release support needed fast visibility across CI, Kubernetes, and application signals.</li><li>Jenkins performance needed operational tuning.</li><li>Backup and repository practices needed clear documentation.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "solution",
+     "title": "Solution",
+     "tags": [],
+     "html": "<p>The solution combined automation, clear infrastructure boundaries, operational validation, and documentation-first handover. The design focuses on traceable releases, least-privilege access, predictable runtime behavior, and observable production systems.</p>",
+     "code": ""
+    },
+    {
+     "id": "code",
+     "title": "Code Snippet",
+     "tags": [],
+     "html": "<p>Representative public-safe snippet showing the type of implementation pattern used.</p><pre><code>kubectl rollout status deployment/application-service\nkubectl top pods -n application\nkubectl logs deployment/application-service --tail=100\naws s3 ls s3://public-safe-backup-bucket/prefix/</code></pre>",
+     "code": "kubectl rollout status deployment/application-service\nkubectl top pods -n application\nkubectl logs deployment/application-service --tail=100\naws s3 ls s3://public-safe-backup-bucket/prefix/"
+    },
+    {
+     "id": "deployment-flow",
+     "title": "Deployment Flow",
+     "tags": [],
+     "html": "<ol><li><p>Support baseline</p></li><li><p>Monitoring setup</p></li><li><p>Jenkins optimization</p></li><li><p>S3 backup handling</p></li><li><p>Release handover</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation",
+     "tags": [],
+     "html": "<ul><li>Verified deployment health before routing user traffic.</li><li>Reviewed logs, metrics, events, and runtime configuration.</li><li>Documented rollback and post-deployment checks for support teams.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "monitoring-security",
+     "title": "Monitoring and Security",
+     "tags": [],
+     "html": "<ul><li>Monitoring focused on logs, runtime status, health checks, alarms, and deployment evidence.</li><li>Security guidance covered IAM roles, security groups, secrets handling, and private network boundaries where applicable.</li><li>Operational notes included backup, restore, rollback, and incident response expectations.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "outcome",
+     "title": "Outcome and Impact",
+     "tags": [],
+     "html": "<ul><li>Improved support readiness through monitoring, S3 storage practices, Jenkins optimization, and Kubernetes release checks.</li><li>Improved delivery confidence through documented support and rollback practices.</li><li>Reduced investigation time by consolidating operational signals.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "lessons",
+     "title": "Lessons Learned",
+     "tags": [],
+     "html": "<ul><li>Reliable DevOps delivery depends on validation, not only deployment automation.</li><li>Runbooks and handover notes reduce operational risk during production support.</li><li>Health checks, logs, access boundaries, and rollback steps should be designed before go-live.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "incident-experience",
+     "title": "Related Incident Experience",
+     "tags": [],
+     "html": "<ul><li>Kubernetes deployment issue</li><li>Storage lifecycle recovery</li><li>Service startup failure</li><li>Pipeline rollback</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "screenshots",
+     "title": "Pipeline Screenshots Placeholder",
+     "tags": [],
+     "html": "Jenkins pipeline evidence placeholderCloudWatch dashboard placeholderDeployment validation placeholder",
+     "code": ""
+    }
+   ]
+  }
+ ],
+ "independent": [
+  {
+   "path": "independent-projects/01-secure-multi-az-vpc.html",
+   "title": "Secure Multi-AZ VPC Foundation",
+   "description": "A reusable Terraform network foundation with public ingress subnets, private application subnets, isolated data subnets, controlled outbound routing, VPC Flow Logs, an S3 gateway endpoint and private Systems Manager endpoints.",
+   "h1": "Secure Multi-AZ VPC Foundation",
+   "eyebrow": "Independent Hands-on Project 01",
+   "meta": [
+    [
+     "Track",
+     "Self-built hands-on lab"
+    ],
+    [
+     "Evidence",
+     "Terraform validated"
+    ],
+    [
+     "Focus",
+     "Networking, private access, observability and cost-aware egress"
+    ]
+   ],
+   "downloads": [
+    "downloads/01-secure-multi-az-vpc.pdf",
+    "downloads/01-secure-multi-az-vpc.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Engineering scope",
+     "tags": [
+      "Terraform",
+      "AWS VPC",
+      "Subnets",
+      "Route Tables",
+      "NAT Gateway",
+      "VPC Endpoints",
+      "Systems Manager",
+      "CloudWatch Logs"
+     ],
+     "html": "<p>A reusable Terraform network foundation with public ingress subnets, private application subnets, isolated data subnets, controlled outbound routing, VPC Flow Logs, an S3 gateway endpoint and private Systems Manager endpoints.</p><p><strong>Evidence boundary:</strong> This is a personal implementation lab. It is not presented as client production work. Format, initialization and validation passed on 2026-08-13. No Terraform plan, AWS apply or live connectivity test is claimed.</p>",
+     "code": ""
+    },
+    {
+     "id": "problem",
+     "title": "Engineering Problem",
+     "tags": [],
+     "html": "<p>Application platforms need predictable network boundaries before compute or databases are introduced. The lab addresses subnet separation, routing, administrative access, audit visibility and the cost trade-off between no NAT, a shared NAT Gateway and one NAT Gateway per Availability Zone.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "What I Implemented",
+     "tags": [],
+     "html": "<ul><li>Built a reusable network module with VPC, subnet, route-table, NAT and endpoint options.</li><li>Separated public, private application and isolated data CIDR ranges across two Availability Zones.</li><li>Kept public IP assignment disabled by default and avoided inbound SSH by designing for Systems Manager access.</li><li>Added VPC Flow Logs with explicit CloudWatch retention and private S3 routing through a gateway endpoint.</li><li>Created development and production examples with different availability and cost choices.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "decisions",
+     "title": "Important Technical Decisions",
+     "tags": [],
+     "html": "<ul><li>NAT mode defaults to none so validation cannot create accidental hourly and data-processing charges.</li><li>Production can use one NAT Gateway per Availability Zone to remove a single-AZ egress dependency.</li><li>Data subnets receive no default internet route.</li><li>Systems Manager endpoints support administration without opening SSH ingress.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "security",
+     "title": "Security Controls",
+     "tags": [],
+     "html": "<ul><li>Private and isolated subnet boundaries reduce direct internet exposure.</li><li>Endpoint security-group paths are explicit, and administration is designed around Systems Manager.</li><li>Flow Logs provide network-flow evidence for troubleshooting and review.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "reliability",
+     "title": "Reliability and Operations",
+     "tags": [],
+     "html": "<ul><li>Subnets span two Availability Zones.</li><li>Production NAT can be deployed per Availability Zone.</li><li>The module exposes outputs needed by later ALB, compute and database layers.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "cost",
+     "title": "Cost and Cleanup Guardrails",
+     "tags": [],
+     "html": "<ul><li>NAT Gateways and interface endpoints can incur hourly and data-processing charges.</li><li>The development example keeps NAT disabled; the production example makes higher availability explicit.</li><li>CloudWatch log retention is bounded instead of unlimited.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation Evidence",
+     "tags": [],
+     "html": "<p>The following local checks passed on 2026-08-13:</p><pre><code>terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate</code></pre><p>Format, initialization and validation passed on 2026-08-13. No Terraform plan, AWS apply or live connectivity test is claimed.</p>",
+     "code": "terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate"
+    },
+    {
+     "id": "runbook",
+     "title": "Delivery and Verification Runbook",
+     "tags": [],
+     "html": "<ol><li><p>Select non-overlapping CIDRs and Availability Zones</p></li><li><p>Review NAT and endpoint cost</p></li><li><p>Validate Terraform</p></li><li><p>Review plan in a sandbox</p></li><li><p>Verify routes, DNS, Flow Logs and SSM</p></li><li><p>Destroy and verify chargeable resources</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "learnings",
+     "title": "Key Learnings",
+     "tags": [],
+     "html": "<ul><li>Infrastructure evidence must distinguish code validation, plan review and live deployment.</li><li>Security, reliability, cost and cleanup decisions should be documented before apply.</li><li>A useful platform lab includes verification and rollback thinking, not only resource declarations.</li></ul>",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "independent-projects/02-three-tier-aws-platform.html",
+   "title": "Highly Available Three-Tier AWS Platform",
+   "description": "A Terraform design for an HTTPS Application Load Balancer, private EC2 Auto Scaling application tier and private PostgreSQL RDS database tier distributed across two Availability Zones.",
+   "h1": "Highly Available Three-Tier AWS Platform",
+   "eyebrow": "Independent Hands-on Project 02",
+   "meta": [
+    [
+     "Track",
+     "Self-built hands-on lab"
+    ],
+    [
+     "Evidence",
+     "Terraform validated"
+    ],
+    [
+     "Focus",
+     "HTTPS ingress, private compute, Auto Scaling and isolated PostgreSQL"
+    ]
+   ],
+   "downloads": [
+    "downloads/02-three-tier-aws-platform.pdf",
+    "downloads/02-three-tier-aws-platform.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Engineering scope",
+     "tags": [
+      "Terraform",
+      "Amazon EC2",
+      "Auto Scaling",
+      "Application Load Balancer",
+      "Amazon RDS",
+      "PostgreSQL",
+      "IAM",
+      "Systems Manager",
+      "CloudWatch"
+     ],
+     "html": "<p>A Terraform design for an HTTPS Application Load Balancer, private EC2 Auto Scaling application tier and private PostgreSQL RDS database tier distributed across two Availability Zones.</p><p><strong>Evidence boundary:</strong> This is a personal implementation lab. It is not presented as client production work. Format, initialization and validation passed on 2026-08-13. No plan, deployment, ALB health check or RDS connection is claimed. The sample bootstrap application does not connect to the database.</p>",
+     "code": ""
+    },
+    {
+     "id": "problem",
+     "title": "Engineering Problem",
+     "tags": [],
+     "html": "<p>A traditional web workload needs a clear public entry point without exposing application servers or the database. The design must support replacement of unhealthy instances, controlled instance refresh, encrypted storage, private administration and environment-specific database protection.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "What I Implemented",
+     "tags": [],
+     "html": "<ul><li>Placed the internet-facing ALB in public subnets and application instances in private subnets.</li><li>Created an EC2 launch template with IMDSv2, encrypted storage, Systems Manager permissions and no public address.</li><li>Configured an Auto Scaling Group with ELB health checks, target tracking and rolling instance refresh.</li><li>Provisioned private, encrypted PostgreSQL RDS with managed master credentials and environment-specific backup and deletion controls.</li><li>Restricted database access to the application security group instead of a CIDR-wide rule.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "decisions",
+     "title": "Important Technical Decisions",
+     "tags": [],
+     "html": "<ul><li>The ALB is the only public application entry point.</li><li>HTTPS requires an ACM certificate input; the design avoids presenting HTTP as the production endpoint.</li><li>Instances use Systems Manager instead of SSH ingress.</li><li>The bootstrap page tests ALB-to-instance routing but deliberately does not pretend to be a database-backed application.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "security",
+     "title": "Security Controls",
+     "tags": [],
+     "html": "<ul><li>IMDSv2 is required.</li><li>RDS is not publicly accessible and accepts PostgreSQL only from the application security group.</li><li>RDS storage is encrypted and credentials are managed by AWS rather than embedded in user data.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "reliability",
+     "title": "Reliability and Operations",
+     "tags": [],
+     "html": "<ul><li>ALB and Auto Scaling span two Availability Zones.</li><li>ELB health checks replace unhealthy instances.</li><li>Rolling instance refresh preserves healthy capacity during launch-template updates.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "cost",
+     "title": "Cost and Cleanup Guardrails",
+     "tags": [],
+     "html": "<ul><li>ALB, NAT Gateway, RDS and public IPv4 usage are explicitly called out before apply.</li><li>Development and production examples use different sizing and protection values.</li><li>The teardown checklist includes snapshots, ALB, NAT Gateways, EIPs and ENIs.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation Evidence",
+     "tags": [],
+     "html": "<p>The following local checks passed on 2026-08-13:</p><pre><code>terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate</code></pre><p>Format, initialization and validation passed on 2026-08-13. No plan, deployment, ALB health check or RDS connection is claimed. The sample bootstrap application does not connect to the database.</p>",
+     "code": "terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate"
+    },
+    {
+     "id": "runbook",
+     "title": "Delivery and Verification Runbook",
+     "tags": [],
+     "html": "<ol><li><p>Validate network and certificate inputs</p></li><li><p>Review ALB, NAT and RDS cost</p></li><li><p>Review Terraform plan</p></li><li><p>Test target health and SSM access</p></li><li><p>Confirm the database is private</p></li><li><p>Test instance refresh and rollback</p></li><li><p>Destroy and inspect residual resources</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "learnings",
+     "title": "Key Learnings",
+     "tags": [],
+     "html": "<ul><li>Infrastructure evidence must distinguish code validation, plan review and live deployment.</li><li>Security, reliability, cost and cleanup decisions should be documented before apply.</li><li>A useful platform lab includes verification and rollback thinking, not only resource declarations.</li></ul>",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "independent-projects/03-ecs-fargate-platform.html",
+   "title": "Private ECS Fargate Application Platform",
+   "description": "A Terraform platform for an ECS Fargate service behind an Application Load Balancer, with ECR image controls, private tasks, CloudWatch logs, Container Insights, rolling deployments and target-tracking autoscaling.",
+   "h1": "Private ECS Fargate Application Platform",
+   "eyebrow": "Independent Hands-on Project 03",
+   "meta": [
+    [
+     "Track",
+     "Self-built hands-on lab"
+    ],
+    [
+     "Evidence",
+     "Terraform validated"
+    ],
+    [
+     "Focus",
+     "Immutable delivery, private tasks, autoscaling and observable deployments"
+    ]
+   ],
+   "downloads": [
+    "downloads/03-ecs-fargate-platform.pdf",
+    "downloads/03-ecs-fargate-platform.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Engineering scope",
+     "tags": [
+      "Terraform",
+      "Amazon ECS",
+      "AWS Fargate",
+      "Amazon ECR",
+      "Application Load Balancer",
+      "CloudWatch",
+      "Container Insights",
+      "Application Auto Scaling"
+     ],
+     "html": "<p>A Terraform platform for an ECS Fargate service behind an Application Load Balancer, with ECR image controls, private tasks, CloudWatch logs, Container Insights, rolling deployments and target-tracking autoscaling.</p><p><strong>Evidence boundary:</strong> This is a personal implementation lab. It is not presented as client production work. Format, initialization and validation passed on 2026-08-13. No plan or AWS deployment is claimed. The default Nginx image uses HTTP and a writable root filesystem; both are explicitly unsuitable as final production settings.</p>",
+     "code": ""
+    },
+    {
+     "id": "problem",
+     "title": "Engineering Problem",
+     "tags": [],
+     "html": "<p>Containerized workloads need a repeatable platform that separates public ingress from private runtime tasks, gives deployment and service-health visibility, and avoids granting application permissions before the workload requires them.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "What I Implemented",
+     "tags": [],
+     "html": "<ul><li>Created ECR lifecycle and image-scanning controls for application artifacts.</li><li>Ran Fargate tasks without public IPs and allowed inbound traffic only from the ALB security group.</li><li>Separated the ECS execution role from an application task role that has no workload permissions by default.</li><li>Added CloudWatch log retention, ECS Container Insights, health checks and target-tracking autoscaling.</li><li>Configured rolling deployment parameters so replacement tasks become healthy before old tasks are removed.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "decisions",
+     "title": "Important Technical Decisions",
+     "tags": [],
+     "html": "<ul><li>The sample public Nginx image keeps infrastructure testing independent of application source code.</li><li>A production release should use an immutable ECR digest.</li><li>Application permissions are added only when a workload proves the need.</li><li>HTTPS and hardened container settings are documented as production gates.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "security",
+     "title": "Security Controls",
+     "tags": [],
+     "html": "<ul><li>Tasks are private and accept traffic only from the ALB.</li><li>ECR scanning and lifecycle controls reduce unmanaged image accumulation.</li><li>Execution and application roles are separated for least privilege.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "reliability",
+     "title": "Reliability and Operations",
+     "tags": [],
+     "html": "<ul><li>ALB target health participates in deployment decisions.</li><li>Target tracking adjusts task count based on service metrics.</li><li>CloudWatch logs and Container Insights provide deployment and runtime evidence.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "cost",
+     "title": "Cost and Cleanup Guardrails",
+     "tags": [],
+     "html": "<ul><li>Fargate, ALB, NAT Gateway, CloudWatch ingestion and public IPv4 costs are identified.</li><li>ECR lifecycle rules and bounded log retention control storage growth.</li><li>Cleanup includes ALB, NAT, ENIs, ECR images and log groups.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation Evidence",
+     "tags": [],
+     "html": "<p>The following local checks passed on 2026-08-13:</p><pre><code>terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate</code></pre><p>Format, initialization and validation passed on 2026-08-13. No plan or AWS deployment is claimed. The default Nginx image uses HTTP and a writable root filesystem; both are explicitly unsuitable as final production settings.</p>",
+     "code": "terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate"
+    },
+    {
+     "id": "runbook",
+     "title": "Delivery and Verification Runbook",
+     "tags": [],
+     "html": "<ol><li><p>Build and scan an immutable image</p></li><li><p>Publish to ECR</p></li><li><p>Register task definition</p></li><li><p>Roll out through ECS</p></li><li><p>Validate ALB health and service events</p></li><li><p>Review logs and scaling alarms</p></li><li><p>Rollback task definition if validation fails</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "learnings",
+     "title": "Key Learnings",
+     "tags": [],
+     "html": "<ul><li>Infrastructure evidence must distinguish code validation, plan review and live deployment.</li><li>Security, reliability, cost and cleanup decisions should be documented before apply.</li><li>A useful platform lab includes verification and rollback thinking, not only resource declarations.</li></ul>",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "independent-projects/04-private-eks-platform.html",
+   "title": "Private Amazon EKS Platform Foundation",
+   "description": "A Terraform foundation for a private-endpoint Amazon EKS cluster with managed nodes, KMS envelope encryption, control-plane logging, core managed add-ons and controlled rolling node updates.",
+   "h1": "Private Amazon EKS Platform Foundation",
+   "eyebrow": "Independent Hands-on Project 04",
+   "meta": [
+    [
+     "Track",
+     "Self-built hands-on lab"
+    ],
+    [
+     "Evidence",
+     "Terraform validated"
+    ],
+    [
+     "Focus",
+     "Private cluster access, managed nodes, KMS and controlled upgrades"
+    ]
+   ],
+   "downloads": [
+    "downloads/04-private-eks-platform.pdf",
+    "downloads/04-private-eks-platform.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Engineering scope",
+     "tags": [
+      "Terraform",
+      "Amazon EKS",
+      "Kubernetes",
+      "Managed Node Groups",
+      "AWS KMS",
+      "IAM",
+      "CloudWatch",
+      "VPC CNI",
+      "CoreDNS"
+     ],
+     "html": "<p>A Terraform foundation for a private-endpoint Amazon EKS cluster with managed nodes, KMS envelope encryption, control-plane logging, core managed add-ons and controlled rolling node updates.</p><p><strong>Evidence boundary:</strong> This is a personal implementation lab. It is not presented as client production work. Format, initialization and validation passed on 2026-08-13. No plan, cluster deployment, pod scheduling, node drain or upgrade test is claimed. Ingress, GitOps, policy and observability add-ons are intentionally outside this foundation.</p>",
+     "code": ""
+    },
+    {
+     "id": "problem",
+     "title": "Engineering Problem",
+     "tags": [],
+     "html": "<p>Creating an EKS control plane is only the start of a platform. The foundation must define private access, node lifecycle, secrets encryption, audit visibility and a clear boundary between cluster creation and separately reviewed platform add-ons.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "What I Implemented",
+     "tags": [],
+     "html": "<ul><li>Configured a private EKS API endpoint that requires approved connectivity inside the VPC.</li><li>Added a managed node group in private subnets with controlled rolling update settings.</li><li>Enabled KMS envelope encryption for Kubernetes secrets and EKS control-plane logging.</li><li>Managed core add-ons explicitly rather than treating their lifecycle as invisible.</li><li>Documented the next platform layers: workload identity, ingress, DNS, certificates, autoscaling, policy, observability, backup and GitOps.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "decisions",
+     "title": "Important Technical Decisions",
+     "tags": [],
+     "html": "<ul><li>Private API access reduces internet exposure but requires VPN, Direct Connect or a controlled in-VPC runner.</li><li>Cluster creation and add-on lifecycle are separated so each platform capability can be reviewed and upgraded deliberately.</li><li>Node replacement is treated as an operational change with drain and skew checks.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "security",
+     "title": "Security Controls",
+     "tags": [],
+     "html": "<ul><li>The Kubernetes API endpoint is private.</li><li>KMS protects Kubernetes secret data at rest.</li><li>IAM, security groups and private worker subnets form explicit access boundaries.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "reliability",
+     "title": "Reliability and Operations",
+     "tags": [],
+     "html": "<ul><li>Managed node rolling updates limit disruption.</li><li>Control-plane logs support investigation of API, audit and authentication activity.</li><li>Core add-on health and Kubernetes version skew are part of the upgrade runbook.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "cost",
+     "title": "Cost and Cleanup Guardrails",
+     "tags": [],
+     "html": "<ul><li>EKS control-plane and NAT Gateway charges continue while idle.</li><li>The runbook requires cleanup checks for workload load balancers, EBS volumes, ENIs, NAT, EIPs and log groups.</li><li>Optional platform add-ons should be selected with operational value and cost in mind.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation Evidence",
+     "tags": [],
+     "html": "<p>The following local checks passed on 2026-08-13:</p><pre><code>terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate</code></pre><p>Format, initialization and validation passed on 2026-08-13. No plan, cluster deployment, pod scheduling, node drain or upgrade test is claimed. Ingress, GitOps, policy and observability add-ons are intentionally outside this foundation.</p>",
+     "code": "terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate"
+    },
+    {
+     "id": "runbook",
+     "title": "Delivery and Verification Runbook",
+     "tags": [],
+     "html": "<ol><li><p>Review IAM, KMS and private connectivity</p></li><li><p>Review Terraform plan</p></li><li><p>Create control plane and managed nodes</p></li><li><p>Verify logs and core add-ons</p></li><li><p>Test scheduling and node drain</p></li><li><p>Plan version upgrade and rollback</p></li><li><p>Destroy and inspect residual cloud resources</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "learnings",
+     "title": "Key Learnings",
+     "tags": [],
+     "html": "<ul><li>Infrastructure evidence must distinguish code validation, plan review and live deployment.</li><li>Security, reliability, cost and cleanup decisions should be documented before apply.</li><li>A useful platform lab includes verification and rollback thinking, not only resource declarations.</li></ul>",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "independent-projects/05-serverless-event-platform.html",
+   "title": "Reliable Serverless Event-Driven Platform",
+   "description": "An event-driven Terraform design where S3 object-created events pass through EventBridge to an encrypted SQS queue, Lambda processes bounded batches, failed messages reach a DLQ and CloudWatch alarms notify through encrypted SNS.",
+   "h1": "Reliable Serverless Event-Driven Platform",
+   "eyebrow": "Independent Hands-on Project 05",
+   "meta": [
+    [
+     "Track",
+     "Self-built hands-on lab"
+    ],
+    [
+     "Evidence",
+     "Terraform validated"
+    ],
+    [
+     "Focus",
+     "Durable event buffering, retries, dead-letter handling and bounded concurrency"
+    ]
+   ],
+   "downloads": [
+    "downloads/05-serverless-event-platform.pdf",
+    "downloads/05-serverless-event-platform.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Engineering scope",
+     "tags": [
+      "Terraform",
+      "Amazon S3",
+      "Amazon EventBridge",
+      "Amazon SQS",
+      "AWS Lambda",
+      "Amazon SNS",
+      "CloudWatch",
+      "AWS KMS",
+      "Python"
+     ],
+     "html": "<p>An event-driven Terraform design where S3 object-created events pass through EventBridge to an encrypted SQS queue, Lambda processes bounded batches, failed messages reach a DLQ and CloudWatch alarms notify through encrypted SNS.</p><p><strong>Evidence boundary:</strong> This is a personal implementation lab. It is not presented as client production work. Format, initialization and validation passed on 2026-08-13. No plan, event injection, retry exhaustion, DLQ alarm or AWS deployment is claimed. The sample handler is not a business processor.</p>",
+     "code": ""
+    },
+    {
+     "id": "problem",
+     "title": "Engineering Problem",
+     "tags": [],
+     "html": "<p>Direct event-to-function integration can hide retry pressure and make failure recovery harder. The platform introduces a durable queue, a dead-letter path, bounded concurrency and operational alarms so failed work remains visible and recoverable.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "What I Implemented",
+     "tags": [],
+     "html": "<ul><li>Enabled S3 public-access blocking, versioning, KMS encryption and bounded object lifecycle.</li><li>Routed S3 events through EventBridge into SQS using a source-restricted queue policy.</li><li>Configured queue visibility timeout above Lambda timeout and a DLQ after three receives.</li><li>Limited Lambda concurrency, enabled X-Ray and used partial-batch response support.</li><li>Created a DLQ-visible-message alarm with optional encrypted SNS email notification.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "decisions",
+     "title": "Important Technical Decisions",
+     "tags": [],
+     "html": "<ul><li>SQS decouples event arrival rate from processing capacity.</li><li>Reserved concurrency protects downstream systems.</li><li>The DLQ retains failed messages for investigation rather than silently discarding them.</li><li>The handler logs metadata only; production business logic must be idempotent.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "security",
+     "title": "Security Controls",
+     "tags": [],
+     "html": "<ul><li>S3 public access is blocked and objects use a customer-managed KMS key.</li><li>Queue policies restrict EventBridge sends to the expected rule.</li><li>The Lambda role contains only queue and log permissions required by the sample.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "reliability",
+     "title": "Reliability and Operations",
+     "tags": [],
+     "html": "<ul><li>Queue buffering absorbs bursts and supports retry.</li><li>Partial-batch failure reporting prevents successful records from being retried unnecessarily.</li><li>DLQ alarms make exhausted retries operationally visible.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "cost",
+     "title": "Cost and Cleanup Guardrails",
+     "tags": [],
+     "html": "<ul><li>S3 lifecycle expires lab objects and old versions.</li><li>Reserved concurrency bounds Lambda scaling.</li><li>CloudWatch retention and optional notification subscription are explicit.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation Evidence",
+     "tags": [],
+     "html": "<p>The following local checks passed on 2026-08-13:</p><pre><code>terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate</code></pre><p>Format, initialization and validation passed on 2026-08-13. No plan, event injection, retry exhaustion, DLQ alarm or AWS deployment is claimed. The sample handler is not a business processor.</p>",
+     "code": "terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate"
+    },
+    {
+     "id": "runbook",
+     "title": "Delivery and Verification Runbook",
+     "tags": [],
+     "html": "<ol><li><p>Upload object</p></li><li><p>Match EventBridge rule</p></li><li><p>Buffer event in SQS</p></li><li><p>Invoke Lambda in bounded batches</p></li><li><p>Retry failures</p></li><li><p>Move exhausted messages to DLQ</p></li><li><p>Alarm and investigate before redrive</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "learnings",
+     "title": "Key Learnings",
+     "tags": [],
+     "html": "<ul><li>Infrastructure evidence must distinguish code validation, plan review and live deployment.</li><li>Security, reliability, cost and cleanup decisions should be documented before apply.</li><li>A useful platform lab includes verification and rollback thinking, not only resource declarations.</li></ul>",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "independent-projects/06-iam-governance.html",
+   "title": "IAM Governance and Cross-Account Access",
+   "description": "A Terraform IAM governance lab demonstrating a permission boundary, cross-account read-only role with MFA and an external ID, one-hour sessions, IAM Access Analyzer, a strict password policy and CloudTrail log-role preparation.",
+   "h1": "IAM Governance and Cross-Account Access",
+   "eyebrow": "Independent Hands-on Project 06",
+   "meta": [
+    [
+     "Track",
+     "Self-built hands-on lab"
+    ],
+    [
+     "Evidence",
+     "Terraform validated"
+    ],
+    [
+     "Focus",
+     "Permission boundaries, explicit trust, MFA and access analysis"
+    ]
+   ],
+   "downloads": [
+    "downloads/06-iam-governance.pdf",
+    "downloads/06-iam-governance.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Engineering scope",
+     "tags": [
+      "Terraform",
+      "AWS IAM",
+      "AWS STS",
+      "Permission Boundaries",
+      "MFA",
+      "IAM Access Analyzer",
+      "CloudTrail",
+      "CloudWatch Logs"
+     ],
+     "html": "<p>A Terraform IAM governance lab demonstrating a permission boundary, cross-account read-only role with MFA and an external ID, one-hour sessions, IAM Access Analyzer, a strict password policy and CloudTrail log-role preparation.</p><p><strong>Evidence boundary:</strong> This is a personal implementation lab. It is not presented as client production work. Format, initialization and validation passed on 2026-08-13. No cross-account role assumption, Policy Simulator test, Access Analyzer finding review or complete CloudTrail trail deployment is claimed.</p>",
+     "code": ""
+    },
+    {
+     "id": "problem",
+     "title": "Engineering Problem",
+     "tags": [],
+     "html": "<p>Cross-account access is often implemented with overly broad trust or policies. The lab shows how trust conditions, maximum-permission boundaries, time-limited sessions and external-access analysis combine without creating long-lived access keys.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "What I Implemented",
+     "tags": [],
+     "html": "<ul><li>Created a permission boundary that defines the maximum approved service and region scope.</li><li>Defined explicit trusted principals plus MFA and external-ID conditions for STS role assumption.</li><li>Limited role sessions to one hour and attached view-only permissions inside the boundary.</li><li>Enabled account-level IAM Access Analyzer for external-access findings.</li><li>Added strict account password settings and CloudTrail-to-CloudWatch role preparation.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "decisions",
+     "title": "Important Technical Decisions",
+     "tags": [],
+     "html": "<ul><li>IAM Identity Center is preferred for workforce access; the lab creates no IAM users or access keys.</li><li>A permission boundary limits maximum permissions but grants nothing by itself.</li><li>The sample external ID is not treated as a secret and must be replaced at runtime.</li><li>SCPs and identity policies solve different governance problems.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "security",
+     "title": "Security Controls",
+     "tags": [],
+     "html": "<ul><li>MFA, external ID and named principals restrict role trust.</li><li>One-hour sessions reduce credential lifetime.</li><li>Access Analyzer surfaces resource access from outside the account.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "reliability",
+     "title": "Reliability and Operations",
+     "tags": [],
+     "html": "<ul><li>Policy Simulator and CloudTrail review are part of the verification approach.</li><li>Explicit boundaries reduce unintended permission expansion during delegated administration.</li><li>Regional deny behavior includes exceptions for global services.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "cost",
+     "title": "Cost and Cleanup Guardrails",
+     "tags": [],
+     "html": "<ul><li>IAM controls have limited direct cost, while CloudWatch Logs storage depends on retention and ingestion.</li><li>The design uses a 90-day log-group retention value instead of unlimited storage.</li><li>Access Analyzer scope and CloudTrail destinations should be reviewed before broad rollout.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation Evidence",
+     "tags": [],
+     "html": "<p>The following local checks passed on 2026-08-13:</p><pre><code>terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate</code></pre><p>Format, initialization and validation passed on 2026-08-13. No cross-account role assumption, Policy Simulator test, Access Analyzer finding review or complete CloudTrail trail deployment is claimed.</p>",
+     "code": "terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate"
+    },
+    {
+     "id": "runbook",
+     "title": "Delivery and Verification Runbook",
+     "tags": [],
+     "html": "<ol><li><p>Define approved principals and regions</p></li><li><p>Apply permission boundary</p></li><li><p>Require MFA and external ID</p></li><li><p>Assume one-hour role</p></li><li><p>Test allowed and denied actions</p></li><li><p>Review CloudTrail and Access Analyzer findings</p></li><li><p>Revoke or tighten unexpected access</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "learnings",
+     "title": "Key Learnings",
+     "tags": [],
+     "html": "<ul><li>Infrastructure evidence must distinguish code validation, plan review and live deployment.</li><li>Security, reliability, cost and cleanup decisions should be documented before apply.</li><li>A useful platform lab includes verification and rollback thinking, not only resource declarations.</li></ul>",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "path": "independent-projects/07-landing-zone-blueprint.html",
+   "title": "AWS Multi-Account Landing Zone Blueprint",
+   "description": "A safety-first Terraform blueprint for organizational units, an example regional Service Control Policy, centralized organization CloudTrail, KMS-encrypted versioned log storage and lifecycle retention around a Control Tower-managed landing zone.",
+   "h1": "AWS Multi-Account Landing Zone Blueprint",
+   "eyebrow": "Independent Hands-on Project 07",
+   "meta": [
+    [
+     "Track",
+     "Self-built hands-on lab"
+    ],
+    [
+     "Evidence",
+     "Terraform validated"
+    ],
+    [
+     "Focus",
+     "Organizations, preventive guardrails and centralized audit logging"
+    ]
+   ],
+   "downloads": [
+    "downloads/07-landing-zone-blueprint.pdf",
+    "downloads/07-landing-zone-blueprint.docx"
+   ],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Engineering scope",
+     "tags": [
+      "Terraform",
+      "AWS Organizations",
+      "AWS Control Tower",
+      "Service Control Policies",
+      "AWS CloudTrail",
+      "Amazon S3",
+      "AWS KMS",
+      "IAM Identity Center"
+     ],
+     "html": "<p>A safety-first Terraform blueprint for organizational units, an example regional Service Control Policy, centralized organization CloudTrail, KMS-encrypted versioned log storage and lifecycle retention around a Control Tower-managed landing zone.</p><p><strong>Evidence boundary:</strong> This is a personal implementation lab. It is not presented as client production work. Format, initialization and validation passed on 2026-08-13. No sandbox plan, Organizations change, SCP test, Control Tower initialization or organization-trail deployment is claimed.</p>",
+     "code": ""
+    },
+    {
+     "id": "problem",
+     "title": "Engineering Problem",
+     "tags": [],
+     "html": "<p>A multi-account foundation needs isolation, preventive controls and centralized evidence before application teams scale. The blueprint models Terraform-managed components adjacent to Control Tower without falsely claiming to reproduce Control Tower itself.</p>",
+     "code": ""
+    },
+    {
+     "id": "architecture",
+     "title": "Architecture",
+     "tags": [],
+     "html": "",
+     "code": ""
+    },
+    {
+     "id": "implementation",
+     "title": "What I Implemented",
+     "tags": [],
+     "html": "<ul><li>Made AWS Organizations creation opt-in and protected it from accidental destroy.</li><li>Defined Security, Infrastructure, Workloads and Sandbox organizational units.</li><li>Created an approved-region SCP example and attached it only to the Sandbox OU.</li><li>Built a versioned, public-blocked, KMS-encrypted S3 log archive with Glacier transition and retention controls.</li><li>Configured a multi-region organization CloudTrail with global events and log-file validation.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "decisions",
+     "title": "Important Technical Decisions",
+     "tags": [],
+     "html": "<ul><li>Control Tower setup and lifecycle remain in the supported Control Tower workflow.</li><li>The Terraform code models adjacent foundations and an adoption path instead of claiming Control Tower installation.</li><li>SCPs are tested in an isolated OU before broader attachment.</li><li>Organization creation is disabled by default to prevent unsafe experimentation.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "security",
+     "title": "Security Controls",
+     "tags": [],
+     "html": "<ul><li>Organization CloudTrail centralizes audit evidence.</li><li>Log files use KMS encryption, S3 versioning, public-access blocking and validation.</li><li>The regional SCP is a preventive guardrail, not a substitute for IAM permissions.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "reliability",
+     "title": "Reliability and Operations",
+     "tags": [],
+     "html": "<ul><li>Dedicated Security, Infrastructure, Workloads and Sandbox boundaries support account isolation.</li><li>Lifecycle and versioning protect log evidence while controlling long-term storage.</li><li>Real adoption should include dedicated Audit and Log Archive accounts plus delegated security administration.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "cost",
+     "title": "Cost and Cleanup Guardrails",
+     "tags": [],
+     "html": "<ul><li>Log ingestion, KMS requests and S3 retention are design inputs.</li><li>Logs transition to Glacier Instant Retrieval after 90 days and expire according to a variable retention period.</li><li>The blueprint avoids any automatic organization apply and warns against using an employer management account.</li></ul>",
+     "code": ""
+    },
+    {
+     "id": "validation",
+     "title": "Validation Evidence",
+     "tags": [],
+     "html": "<p>The following local checks passed on 2026-08-13:</p><pre><code>terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate</code></pre><p>Format, initialization and validation passed on 2026-08-13. No sandbox plan, Organizations change, SCP test, Control Tower initialization or organization-trail deployment is claimed.</p>",
+     "code": "terraform fmt -check -recursive\nterraform init -backend=false\nterraform validate"
+    },
+    {
+     "id": "runbook",
+     "title": "Delivery and Verification Runbook",
+     "tags": [],
+     "html": "<ol><li><p>Establish management-account safeguards</p></li><li><p>Initialize Control Tower through supported lifecycle</p></li><li><p>Create or adopt organizational units</p></li><li><p>Test SCP in Sandbox OU</p></li><li><p>Configure central KMS and log archive</p></li><li><p>Enable organization trail</p></li><li><p>Review controls and delegated administration</p></li></ol>",
+     "code": ""
+    },
+    {
+     "id": "learnings",
+     "title": "Key Learnings",
+     "tags": [],
+     "html": "<ul><li>Infrastructure evidence must distinguish code validation, plan review and live deployment.</li><li>Security, reliability, cost and cleanup decisions should be documented before apply.</li><li>A useful platform lab includes verification and rollback thinking, not only resource declarations.</li></ul>",
+     "code": ""
+    }
+   ]
+  }
+ ],
+ "pocs": {
+  "path": "pocs/index.html",
+  "title": "README",
+  "description": "",
+  "h1": "Expanded Public-Safe POC Blueprints",
+  "intro": "<p>These POCs are public-safe and can be implemented in a personal GitHub portfolio. They should be built with dummy applications, dummy data, sanitized diagrams, and no client names.</p>",
+  "blocks": [
+   {
+    "title": "POC 01. EKS Microservices Health Check and Probe Standardization",
+    "html": "<h3>Purpose</h3>\n<p>Demonstrate how a multi-service platform can be made more stable by adding service-level health endpoints and Kubernetes liveness/readiness probes.</p>\n<h3>Scope</h3>\n<ul>\n<li>Create dummy services representing Scala, Node.js, Angular, and Java workloads.</li>\n<li>Add <code>/health</code>, <code>/ready</code>, or equivalent endpoints.</li>\n<li>Create Kubernetes deployment YAML with readiness and liveness probes.</li>\n<li>Show different startup delays and dependency checks.</li>\n<li>Add a troubleshooting guide for failed probes and crash loops.</li>\n<h3>Deliverables</h3>\n<li>Sample services or mock containers.</li>\n<li>Kubernetes manifests.</li>\n<li>Health-check behavior documentation.</li>\n<li>Before/after explanation showing why pod-level health checks matter.</li>\n<h3>Portfolio Value</h3>\n<p>This directly reflects real work on stabilizing a large platform with multiple application stacks and Kubernetes pod-level health validation.</p>"
+   },
+   {
+    "title": "POC 02. AWS EKS Path-Based Routing for Multi-Service Platform",
+    "html": "<h3>Purpose</h3>\n<p>Show how many backend services can be exposed through one controlled entry point using ALB ingress and path-based routing.</p>\n<h3>Scope</h3>\n<li>Create 5 to 8 dummy services.</li>\n<li>Configure ingress paths such as <code>/api/users</code>, <code>/api/events</code>, <code>/api/reports</code>, <code>/api/admin</code>.</li>\n<li>Include TLS/host placeholder documentation.</li>\n<li>Add CloudWatch/logging notes.</li>\n<h3>Deliverables</h3>\n<li>Kubernetes services/deployments.</li>\n<li>ALB ingress example.</li>\n<li>Routing diagram.</li>\n<li>Troubleshooting checklist.</li>\n<h3>Portfolio Value</h3>\n<p>Demonstrates platform routing design for a real multi-service application estate without exposing internal routes.</p>"
+   },
+   {
+    "title": "POC 03. Jenkins to systemd Release Automation with Rollback",
+    "html": "<h3>Purpose</h3>\n<p>Demonstrate a reliable deployment model for Linux services using Jenkins, release directories, current/previous symlinks, systemd, and rollback.</p>\n<h3>Scope</h3>\n<li>Use a dummy backend service.</li>\n<li>Jenkins pipeline builds and uploads/deploys artifact.</li>\n<li>Deployment script creates versioned release directory.</li>\n<li><code>current</code> points to active release and <code>previous</code> supports rollback.</li>\n<li>systemd manages process lifecycle.</li>\n<h3>Deliverables</h3>\n<li>Jenkinsfile.</li>\n<li>systemd service file.</li>\n<li>deploy and rollback scripts.</li>\n<li>Runbook with validation and rollback steps.</li>\n<h3>Portfolio Value</h3>\n<p>Reflects real release automation and server stabilization work where manual terminal sessions were replaced by managed services and rollback-aware deployment.</p>"
+   },
+   {
+    "title": "POC 04. ECS Fargate Application Modernization",
+    "html": "<h3>Purpose</h3>\n<p>Show how a manually deployed backend can be containerized and moved to ECS Fargate with ECR, ALB, CloudWatch, and Secrets Manager.</p>\n<h3>Scope</h3>\n<li>Build a sample API container.</li>\n<li>Push image to ECR.</li>\n<li>Deploy using ECS Fargate task definition and service.</li>\n<li>Place ALB in front of service.</li>\n<li>Store configuration through Secrets Manager or environment variables.</li>\n<li>Add CloudWatch logs.</li>\n<h3>Deliverables</h3>\n<li>Dockerfile.</li>\n<li>ECS task definition sample.</li>\n<li>ALB/service design notes.</li>\n<li>Deployment runbook.</li>\n<h3>Portfolio Value</h3>\n<p>Matches healthcare platform modernization work using ECS/Fargate and AWS managed services.</p>"
+   },
+   {
+    "title": "POC 05. Active-Passive DR with Global Accelerator Concept",
+    "html": "<h3>Purpose</h3>\n<p>Create a sanitized DR blueprint showing primary and standby regions, health monitoring, validation, and traffic switch using AWS Global Accelerator.</p>\n<h3>Scope</h3>\n<li>Draw primary/standby region diagram.</li>\n<li>Define health-check logic and failover criteria.</li>\n<li>Document database promotion concept.</li>\n<li>Document application validation before traffic switch.</li>\n<li>Include rollback/failback checklist.</li>\n<h3>Deliverables</h3>\n<li>DR architecture diagram.</li>\n<li>Failover runbook.</li>\n<li>Validation checklist.</li>\n<li>Risk register.</li>\n<h3>Portfolio Value</h3>\n<p>Demonstrates cloud resilience design and the ability to reason about active-passive versus active-active tradeoffs.</p>"
+   },
+   {
+    "title": "POC 06. Membership SaaS Deployment Automation with Jenkins, S3, SSM, and CloudFormation",
+    "html": "<h3>Purpose</h3>\n<p>Show a controlled deployment model where an admin portal triggers Jenkins, Jenkins stores artifacts in S3, and AWS SSM performs server-side deployment.</p>\n<h3>Scope</h3>\n<li>Create dummy Super Admin deployment request flow.</li>\n<li>Define CloudFormation templates for network, IAM, EC2, RDS placeholders, and S3 artifact bucket.</li>\n<li>Create Jenkins pipelines for first-time deployment and redeployment.</li>\n<li>Use SSM command execution pattern.</li>\n<li>Add health validation through Nginx and application endpoint.</li>\n<h3>Deliverables</h3>\n<li>Architecture diagram.</li>\n<li>CloudFormation templates.</li>\n<li>Jenkinsfile examples.</li>\n<li>SSM execution scripts.</li>\n<li>First-time deploy and redeploy runbooks.</li>\n<h3>Portfolio Value</h3>\n<p>Reflects real membership platform deployment automation without disclosing internal code or client names.</p>"
+   },
+   {
+    "title": "POC 07. Linux .NET Application Deployment Behind Nginx and systemd",
+    "html": "<h3>Purpose</h3>\n<p>Demonstrate a Linux-first deployment pattern for ASP.NET Core using Nginx reverse proxy, systemd, health checks, and rollback.</p>\n<h3>Scope</h3>\n<li>Deploy a sample .NET API or dummy service.</li>\n<li>Configure Nginx reverse proxy.</li>\n<li>Run application under systemd.</li>\n<li>Add <code>/health</code> endpoint validation.</li>\n<li>Include deployment and rollback scripts.</li>\n<h3>Deliverables</h3>\n<li>Nginx template.</li>\n<li>systemd service file.</li>\n<li>Deployment script.</li>\n<li>Health-check runbook.</li>\n<h3>Portfolio Value</h3>\n<p>Matches Linux-first deployment work on a cloud-based membership platform.</p>"
+   },
+   {
+    "title": "POC 08. CRM AWS Deployment with Terraform, Nginx, FastAPI, React, RDS, and S3",
+    "html": "<h3>Purpose</h3>\n<p>Build a clean low-cost AWS deployment pattern for a lightweight enterprise automation application.</p>\n<h3>Scope</h3>\n<li>Terraform skeleton for EC2, RDS MySQL, S3, IAM, and security groups.</li>\n<li>Nginx serves React frontend at <code>/crm/</code>.</li>\n<li>Nginx proxies FastAPI backend at <code>/crm-api/</code>.</li>\n<li>S3 handles document uploads.</li>\n<li>Backend runs with Docker Compose or systemd.</li>\n<h3>Deliverables</h3>\n<li>Terraform code.</li>\n<li>Nginx config.</li>\n<li>Docker Compose file.</li>\n<li>systemd alternative.</li>\n<li>Bitbucket pipeline example.</li>\n<li>Deployment and migration checklist.</li>\n<h3>Portfolio Value</h3>\n<p>Demonstrates practical AWS infrastructure and application deployment for small-to-medium business applications.</p>"
+   },
+   {
+    "title": "POC 09. Elasticsearch Retention and S3 Archive Workflow",
+    "html": "<h3>Purpose</h3>\n<p>Demonstrate how operational data growth can be controlled using retention rules, archive/export workflow, and restore documentation.</p>\n<h3>Scope</h3>\n<li>Create dummy Elasticsearch indexes.</li>\n<li>Define retention policy.</li>\n<li>Export old data to S3-compatible storage.</li>\n<li>Document restore validation.</li>\n<li>Include monitoring and cost notes.</li>\n<h3>Deliverables</h3>\n<li>Retention policy document.</li>\n<li>Archive script concept.</li>\n<li>Restore runbook.</li>\n<li>Monitoring checklist.</li>\n<h3>Portfolio Value</h3>\n<p>Reflects operational work around large data/search systems and cloud storage governance.</p>"
+   },
+   {
+    "title": "POC 10. AWS Cloud Operations Handover Pack",
+    "html": "<h3>Purpose</h3>\n<p>Create a reusable handover template for any AWS project covering architecture, access, deployment, monitoring, backup, incident response, DR, cost, and known risks.</p>\n<h3>Scope</h3>\n<li>Build a sample handover pack for a dummy AWS application.</li>\n<li>Include ownership matrix, escalation flow, runbooks, and checklist.</li>\n<li>Add monitoring and backup validation sections.</li>\n<li>Add cost optimization and security review sections.</li>\n<h3>Deliverables</h3>\n<li>Handover document.</li>\n<li>Operations checklist.</li>\n<li>Incident response template.</li>\n<li>Backup and restore checklist.</li>\n<li>Cost review template.</li>\n<h3>Portfolio Value</h3>\n<p>Shows operational maturity beyond simple deployment work.</p>"
+   },
+   {
+    "title": "POC 11. ArgoCD GitOps Drift Detection for EKS",
+    "html": "<h3>Purpose</h3>\n<p>Demonstrate desired-state deployment and drift detection for EKS workloads using ArgoCD.</p>\n<h3>Scope</h3>\n<li>Store Kubernetes manifests in Git.</li>\n<li>Connect ArgoCD to the repository.</li>\n<li>Deploy a sample app into EKS or a local Kubernetes cluster.</li>\n<li>Manually change a running resource to create drift.</li>\n<li>Show ArgoCD detecting and correcting drift.</li>\n<h3>Deliverables</h3>\n<li>GitOps repository structure.</li>\n<li>ArgoCD application manifest.</li>\n<li>Drift detection screenshots or sanitized logs.</li>\n<li>Sync and rollback notes.</li>\n<h3>Portfolio Value</h3>\n<p>Reflects real-world GitOps thinking for Kubernetes environments.</p>"
+   },
+   {
+    "title": "POC 12. Mobile App CI/CD Signing and Internal Test Release",
+    "html": "<h3>Purpose</h3>\n<p>Demonstrate a secure mobile build and release pipeline pattern using dummy mobile code and placeholder signing assets.</p>\n<h3>Scope</h3>\n<li>Use a dummy Flutter or Android project.</li>\n<li>Store signing asset references securely.</li>\n<li>Build mobile artifact through Jenkins or AWS CodePipeline.</li>\n<li>Publish artifact to a simulated internal test release folder.</li>\n<li>Document release validation and rollback behavior.</li>\n<h3>Deliverables</h3>\n<li>Pipeline definition.</li>\n<li>Secure signing asset handling notes.</li>\n<li>Build artifact folder structure.</li>\n<li>Internal test release runbook.</li>\n<h3>Portfolio Value</h3>\n<p>Shows CI/CD capability beyond backend deployments, while keeping real mobile app details private.</p>"
+   },
+   {
+    "title": "POC 13. Windows Workload on Kubernetes/EKS Design Lab",
+    "html": "<h3>Purpose</h3>\n<p>Demonstrate hybrid Kubernetes workload planning for Linux and Windows workloads.</p>\n<h3>Scope</h3>\n<li>Document Linux and Windows node-group model.</li>\n<li>Deploy mock Linux service and mock Windows workload design.</li>\n<li>Explain scheduling constraints and operational differences.</li>\n<li>Add monitoring, logging, and support notes.</li>\n<h3>Deliverables</h3>\n<li>Architecture diagram.</li>\n<li>Node scheduling notes.</li>\n<li>Troubleshooting guide.</li>\n<li>Support runbook.</li>\n<h3>Portfolio Value</h3>\n<p>Reflects experience with platforms that cannot be treated as pure Linux container workloads.</p>"
+   },
+   {
+    "title": "POC 14. S3 Glacier Restore and Validation Runbook",
+    "html": "<h3>Purpose</h3>\n<p>Demonstrate archive and restore discipline for cloud object storage.</p>\n<h3>Scope</h3>\n<li>Create a dummy S3 lifecycle policy.</li>\n<li>Move old objects to Glacier-style archive tier.</li>\n<li>Document restore request process.</li>\n<li>Validate restored objects and update handover checklist.</li>\n<h3>Deliverables</h3>\n<li>Lifecycle policy example.</li>\n<li>Restore runbook.</li>\n<li>Validation checklist.</li>\n<li>Cost and timing notes.</li>\n<h3>Portfolio Value</h3>\n<p>Shows backup/restore maturity, which is important for production cloud operations.</p>"
+   },
+   {
+    "title": "POC 15. WordPress /blog Automation Behind Nginx for SaaS Tenant",
+    "html": "<h3>Purpose</h3>\n<p>Demonstrate automated WordPress deployment under a <code>/blog</code> path behind Nginx for a SaaS-style tenant application.</p>\n<h3>Scope</h3>\n<li>Deploy dummy main app behind Nginx.</li>\n<li>Deploy WordPress under <code>/blog</code>.</li>\n<li>Configure PHP-FPM and MySQL placeholder database.</li>\n<li>Automate setup through Jenkins or shell scripts.</li>\n<li>Add health checks and rollback notes.</li>\n<h3>Deliverables</h3>\n<li>Nginx config.</li>\n<li>WordPress setup script.</li>\n<li>MySQL bootstrap notes.</li>\n<li>Jenkins pipeline example.</li>\n<li>Validation runbook.</li>\n<h3>Portfolio Value</h3>\n<p>Matches the membership platform's pending WordPress automation area and turns it into a public-safe POC.</p>"
+   },
+   {
+    "title": "POC 16. AWS Presales and FTR Evidence Pack Generator",
+    "html": "<h3>Purpose</h3>\n<p>Create a reusable pack for AWS readiness, presales, FTR-style evidence, and case-study preparation.</p>\n<h3>Scope</h3>\n<li>Build templates for architecture, controls, monitoring, backup, DR, security, and support.</li>\n<li>Create an evidence checklist.</li>\n<li>Create a sanitized case-study generator structure.</li>\n<li>Add review tracker and readiness status.</li>\n<h3>Deliverables</h3>\n<li>Evidence checklist.</li>\n<li>Case-study template.</li>\n<li>Review tracker.</li>\n<li>Readiness dashboard or Markdown index.</li>\n<h3>Portfolio Value</h3>\n<p>Shows DevOps plus presales maturity: not only building systems, but also documenting them for review, handover, and business positioning.</p>"
+   }
+  ]
+ },
+ "farmer": {
+  "path": "personal-projects/farmer-buddy/index.html",
+  "title": "Farmer Buddy",
+  "description": "Farmer Buddy is a personal ASP.NET agriculture platform project connecting farmers with crop knowledge, schemes, insurance, expert guidance, weather and educational content.",
+  "h1": "Farmer Buddy",
+  "intro": "<a href=\"#main\">Skip to project</a>\n\n\n      \n        <p>Personal Product Engineering</p>\n        <p>Agriculture knowledge, support and community—brought together in one practical web platform.</p>\n        <p>A full-stack personal project designed to help farmers discover useful crop information, government schemes, insurance options, educational content and expert guidance through a single role-based portal.</p>\n          <a href=\"#features\">Explore the Product</a>\n          <a href=\"#overview\">View Case Study</a>\n        \n          ASP.NET Web FormsC#SQL ServerIISBootstrap\n\n      \n        <i></i><i></i><i></i>farmerbuddy.local\n\n            Good morning<strong>Your farming dashboard</strong>FB\n            Today<b>28°C</b>Clear conditions☀\n            <i>🌾</i><b>Crop Library</b>Seasonal guidance<i>🏛</i><b>Schemes</b>Support programs<i>💬</i><b>Expert Advice</b>Ask a question<i>▶</i><b>Learning</b>Videos &amp; articles\n            Today’s farming tip<b>Check soil moisture before scheduling irrigation.</b>\n\n\n    \n      <b>3</b>User experiencesVisitor, farmer and administrator\n      <b>10+</b>Product modulesKnowledge, support and management\n      <b>Full stack</b>Web applicationInterface, server logic and database\n      <b>Modernized</b>Engineering foundationSecurity, documentation and repeatable build\n\n        <p>Project Overview</p>",
+  "blocks": [
+   {
+    "title": "A digital companion for everyday farming decisions",
+    "html": "<p>Farmers often need information from many disconnected sources. Farmer Buddy brings the most useful categories into one clear experience and gives administrators a structured way to maintain that content.</p>\n      \n        01<h3>The challenge</h3><p>Crop information, schemes, insurance guidance, weather and educational resources are frequently spread across different channels, making them harder to discover and maintain.</p>\n        02<h3>The product idea</h3><p>Create one agriculture portal where users can learn, search, ask questions and manage their profile while authorized administrators keep the information current.</p>\n        03<h3>The engineering goal</h3><p>Turn a working legacy application into a well-understood, secure and maintainable personal product with a clear path toward a modern architecture.</p>\n\n\n        <p>Product Capabilities</p>"
+   },
+   {
+    "title": "Designed around farmer needs",
+    "html": "<p>The portal combines learning, discovery, support and content management in one role-based application.</p>\n      \n        🌾<h3>Crop &amp; product knowledge</h3><p>Browse crop-related products, descriptions and pricing information from a searchable catalogue.</p>\n        📖<h3>Agriculture articles</h3><p>Discover educational articles contributed and maintained through the administration portal.</p>\n        🏛<h3>Government schemes</h3><p>Explore farmer-support programs with concise descriptions and benefit information.</p>\n        🛡<h3>Crop insurance</h3><p>Compare insurance providers, plan information and official reference links.</p>\n        💬<h3>Expert guidance</h3><p>Submit agriculture questions and follow their progress from pending to answered.</p>\n        ☀<h3>Weather information</h3><p>Look up weather conditions to support day-to-day planning and field decisions.</p>\n        ▶<h3>Educational video</h3><p>Watch curated farming and sustainability content inside the learning portal.</p>\n        ⚙<h3>Administration</h3><p>Manage users, content, questions, videos, tips, schemes and insurance records.</p>\n\n\n        <p>User Experience</p>"
+   },
+   {
+    "title": "Clear journeys for every role",
+    "html": "01<h3>Visitor</h3><ul><li>Understand the platform</li><li>Create an account</li><li>Access sign-in journeys</li></ul>\n        02<h3>Farmer</h3><ul><li>Browse knowledge and resources</li><li>Search schemes and insurance</li><li>Ask experts and manage profile</li></ul>\n        03<h3>Administrator</h3><ul><li>Maintain published content</li><li>Review users and questions</li><li>Monitor platform activity</li></ul>\n\n\n        <p>Solution Architecture</p>"
+   },
+   {
+    "title": "Simple, server-rendered and database-backed",
+    "html": "<p>The current solution uses a classic three-layer web architecture. Pages handle the user experience, C# processes application events, and SQL Server stores platform content and user records.</p>\n\n        <b>Presentation</b>ASPX pages, responsive styling and reusable master layouts\n        <b>Application</b>C# event handling, validation, sessions and role-aware navigation\n        <b>Data</b>SQL Server schema for users, content, advice, schemes and media\n        <b>Integration</b>Configurable weather and notification service boundaries\n\n\n        <p>My Engineering Work</p>"
+   },
+   {
+    "title": "From legacy application to credible personal product",
+    "html": "<p>I approached Farmer Buddy as both a product and an engineering-modernization exercise: understand what already exists, protect useful behavior, establish a safe foundation and improve it in deliberate phases.</p>\n      \n        01<h3>System discovery and architecture</h3><p>Mapped the application modules, user roles, page flows, database responsibilities and external-service boundaries into a clear technical model.</p>\n        02<h3>Maintainable project foundation</h3><p>Prepared a clean personal-project foundation with synthetic data, environment-based configuration and reproducible setup guidance.</p>\n        03<h3>Authentication and access safeguards</h3><p>Introduced password hashing, database-backed administrator access and centralized protection for role-specific areas.</p>\n        04<h3>Data and upload improvements</h3><p>Reconstructed a clean relational schema, completed supporting data structures and moved user uploads into a controlled private location.</p>\n        05<h3>Repeatable local delivery</h3><p>Added scripts for compilation, database initialization and IIS Express startup so the project can be built and demonstrated consistently.</p>\n        06<h3>Modernization roadmap</h3><p>Defined the path toward a responsive interface, parameterized data access, automated tests, modern identity and a service-oriented ASP.NET Core architecture.</p>\n\n\n        <p>Verified Outcomes</p>"
+   },
+   {
+    "title": "Evidence, not inflated claims",
+    "html": "<b>Successful</b><h3>Full application compile</h3><p>The complete Web Forms application compiles using the installed .NET Framework toolchain.</p>\n        <b>Verified</b><h3>Local IIS delivery</h3><p>The public application and project documentation render successfully through IIS Express.</p>\n        <b>Protected</b><h3>Role-specific routes</h3><p>Unauthenticated user and administrator requests are redirected to the appropriate login experience.</p>\n        <b>Documented</b><h3>Engineering knowledge base</h3><p>The product architecture, clean data model, setup process and modernization plan are maintained as structured project documentation.</p>\n\n\n        <p>Product Evolution</p>"
+   },
+   {
+    "title": "What comes next",
+    "html": "<p>The next releases focus on a redesigned farmer-first interface, complete database journey testing, improved search and content quality, automated testing, accessibility and gradual migration to ASP.NET Core.</p>\n      01 · Farmer-first UI redesign02 · Complete database journeys03 · Automated test coverage04 · ASP.NET Core migration\n    \n      <p>Explore the project</p>"
+   },
+   {
+    "title": "See how Farmer Buddy is being built and modernized.",
+    "html": "<a href=\"#overview\">Review Project Overview</a><a href=\"../../index.html#projects\">Back to Portfolio</a>"
+   }
+  ]
+ },
+ "presentation": {
+  "path": "presentations/aws-devops-portfolio-presentation.html",
+  "title": "AWS DevOps Portfolio Presentation",
+  "description": "",
+  "h1": "Saurabh Dindokar",
+  "intro": "",
+  "blocks": [
+   {
+    "title": "Presentation Summary",
+    "html": "<p>This public-safe presentation summarizes DevOps delivery experience across AWS migration, CI/CD modernization, Kubernetes operations, monitoring, backup, release validation, and support documentation.</p>"
+   },
+   {
+    "title": "Selected Work Samples",
+    "html": ""
+   },
+   {
+    "title": "AWS EKS Migration and Kubernetes Delivery",
+    "html": "<p>Public-safe DevOps work sample covering on-prem to AWS EKS migration, Dockerization, Jenkins CI/CD, ECR, ArgoCD GitOps, ALB ingress, Kubernetes manifests, liveness/readiness probes, CloudWatch monitoring, rollback planning, and support handover.</p><a href=\"https://saurabhdindokar.github.io/project-pocs/01-smart-building-eks-migration-poc.html\">Open work sample</a>"
+   },
+   {
+    "title": "CI/CD Modernization with Jenkins, ECR and ArgoCD",
+    "html": "<p>Work sample showing build and release modernization using Jenkins pipelines, Docker image builds, Amazon ECR, Kubernetes deployment flow, ArgoCD sync, environment promotion, release validation, and rollback-focused deployment documentation.</p><a href=\"https://saurabhdindokar.github.io/project-pocs/02-smart-building-cicd-modernization-poc.html\">Open work sample</a>"
+   },
+   {
+    "title": "Cloud Monitoring, Backup and Release Reliability",
+    "html": "<p>Reliability work sample covering AWS monitoring, CloudWatch logs and metrics, backup planning, deployment validation, health-check based production stabilization, runbooks, escalation notes, and operational handover for support teams.</p><a href=\"https://saurabhdindokar.github.io/project-pocs/03-smart-building-monitoring-backup-poc.html\">Open work sample</a>"
+   },
+   {
+    "title": "AWS ECS/Fargate Migration for IoT Platform",
+    "html": "<p>Cloud migration work sample for a public-safe IoT platform using AWS ECS/Fargate, Docker, ALB, IAM, CloudWatch, RDS connectivity planning, deployment validation, and production support documentation without exposing client or internal project details.</p><a href=\"https://saurabhdindokar.github.io/project-pocs/04-iot-healthcare-ecs-migration-poc.html\">Open work sample</a>"
+   },
+   {
+    "title": "Windows IIS to AWS Hybrid Deployment",
+    "html": "<p>Hybrid deployment work sample covering Windows Server, IIS hosted application deployment, AWS infrastructure support, environment configuration, backup checks, deployment runbooks, rollback steps, and troubleshooting documentation.</p><a href=\"https://saurabhdindokar.github.io/project-pocs/05-fitness-wellness-windows-iis-poc.html\">Open work sample</a>"
+   },
+   {
+    "title": "Core Stack",
+    "html": "<p>AWSEKSECS/FargateDockerKubernetesJenkinsArgoCDCloudWatchLinuxIIS</p>"
+   }
+  ]
+ },
+ "cards": {
+  "project-pocs/01-smart-building-eks-migration-poc.html": {
+   "num": "01",
+   "title": "On-Prem to AWS EKS Migration",
+   "sub": "Smart Building Management Platform",
+   "summary": "Full enterprise migration from self-managed hosting to AWS EKS with Dockerization, Jenkins CI/CD, ECR, ArgoCD GitOps, ALB ingress, Kubernetes health probes, CloudWatch visibility, rollback planning, and production handover.",
+   "tags": [
+    "AWS EKS",
+    "Kubernetes",
+    "Docker",
+    "Amazon ECR",
+    "ALB"
+   ]
+  },
+  "project-pocs/02-smart-building-cicd-modernization-poc.html": {
+   "num": "02",
+   "title": "CI/CD Modernization and Release Control",
+   "sub": "Smart Building Management Platform",
+   "summary": "Modernized build and release workflows around Jenkins, AWS-native CI/CD concepts, Docker image publishing, ECR, artifacts, IAM, CloudWatch logs, approvals, and rollback-aware handover.",
+   "tags": [
+    "Jenkins",
+    "AWS CodePipeline",
+    "AWS CodeBuild",
+    "Docker",
+    "Amazon ECR"
+   ]
+  },
+  "project-pocs/03-smart-building-monitoring-backup-poc.html": {
+   "num": "03",
+   "title": "Monitoring, Backup and Cost Optimization",
+   "sub": "Smart Building Management Platform",
+   "summary": "Operational reliability work covering CloudWatch, backup planning, EBS snapshot concepts, log retention, S3 lifecycle, restore validation, Elasticsearch/MongoDB notes, and incident runbooks.",
+   "tags": [
+    "AWS CloudWatch",
+    "Amazon S3",
+    "EBS Snapshots",
+    "Jenkins",
+    "Kubernetes PV"
+   ]
+  },
+  "project-pocs/04-iot-healthcare-ecs-migration-poc.html": {
+   "num": "04",
+   "title": "AWS ECS/Fargate Migration and Cloud Operations",
+   "sub": "IoT Healthcare Platform",
+   "summary": "AWS migration and operations design using ECS/Fargate, ALB, ECR, S3, CloudFront, Route 53, WAF, Secrets Manager, CloudWatch, RDS PostgreSQL, DocumentDB, Redis, and production handover documentation.",
+   "tags": [
+    "AWS ECS/Fargate",
+    "Amazon ECR",
+    "ALB",
+    "S3",
+    "CloudFront",
+    "Route 53"
+   ]
+  },
+  "project-pocs/05-fitness-wellness-windows-iis-poc.html": {
+   "num": "05",
+   "title": "Windows IIS and AWS Hybrid Deployment",
+   "sub": "Fitness and Wellness Application",
+   "summary": "Hybrid deployment support for Windows Server, IIS, .NET hosting, WordPress, CloudWatch monitoring, database backup planning, deployment validation, PowerShell automation, and rollback documentation.",
+   "tags": [
+    "AWS EC2",
+    "Windows Server",
+    "IIS",
+    ".NET",
+    "WordPress",
+    "CloudWatch"
+   ]
+  },
+  "project-pocs/06-enterprise-automation-iac-monitoring-poc.html": {
+   "num": "06",
+   "title": "Infrastructure as Code and Monitoring Automation",
+   "sub": "Enterprise Automation Platform",
+   "summary": "Infrastructure provisioning, configuration management, Jenkins administration, Helm packaging, ELK/Elasticsearch dashboards, Kubernetes deployment support, and shell automation across Dev, QA, and Stage environments.",
+   "tags": [
+    "Terraform",
+    "Ansible",
+    "Jenkins",
+    "Linux",
+    "AWS",
+    "Git"
+   ]
+  },
+  "project-pocs/07-digital-media-kubernetes-monitoring-poc.html": {
+   "num": "07",
+   "title": "Kubernetes Monitoring and Release Support",
+   "sub": "Digital Media Platform",
+   "summary": "Production support and delivery experience around Kubernetes operations, Jenkins master-agent optimization, GitHub repository maintenance, S3 backups, Terraform backend versioning, Prometheus, Grafana, and release support.",
+   "tags": [
+    "AWS S3",
+    "Terraform",
+    "Jenkins",
+    "GitHub",
+    "Kubernetes",
+    "Docker"
+   ]
+  },
+  "independent-projects/01-secure-multi-az-vpc.html": {
+   "num": "I-01",
+   "title": "Secure Multi-AZ VPC Foundation",
+   "sub": "Network isolation and private access",
+   "summary": "Reusable Terraform networking with public ingress, private application and isolated data subnets, selectable NAT design, Flow Logs, S3 routing and private Systems Manager endpoints.",
+   "tags": [
+    "Terraform",
+    "AWS VPC",
+    "NAT Gateway",
+    "VPC Endpoints"
+   ]
+  },
+  "independent-projects/02-three-tier-aws-platform.html": {
+   "num": "I-02",
+   "title": "Highly Available Three-Tier AWS Platform",
+   "sub": "HTTPS, Auto Scaling and private RDS",
+   "summary": "Terraform design for an HTTPS Application Load Balancer, private EC2 Auto Scaling tier and isolated PostgreSQL database across two Availability Zones.",
+   "tags": [
+    "Terraform",
+    "Amazon EC2",
+    "ALB",
+    "Amazon RDS"
+   ]
+  },
+  "independent-projects/03-ecs-fargate-platform.html": {
+   "num": "I-03",
+   "title": "Private ECS Fargate Application Platform",
+   "sub": "Container delivery and autoscaling",
+   "summary": "Private Fargate tasks behind an ALB with ECR controls, CloudWatch logs, Container Insights, rolling deployments and target-tracking autoscaling.",
+   "tags": [
+    "Terraform",
+    "ECS Fargate",
+    "Amazon ECR",
+    "CloudWatch"
+   ]
+  },
+  "independent-projects/04-private-eks-platform.html": {
+   "num": "I-04",
+   "title": "Private Amazon EKS Platform Foundation",
+   "sub": "Private API, KMS and managed nodes",
+   "summary": "Private-endpoint EKS foundation with managed node groups, KMS envelope encryption, control-plane logging, managed add-ons and controlled rolling updates.",
+   "tags": [
+    "Terraform",
+    "Amazon EKS",
+    "AWS KMS",
+    "CloudWatch"
+   ]
+  },
+  "independent-projects/05-serverless-event-platform.html": {
+   "num": "I-05",
+   "title": "Reliable Serverless Event Platform",
+   "sub": "Durable events, retries and DLQ handling",
+   "summary": "S3 events routed through EventBridge and encrypted SQS to Lambda, with bounded concurrency, partial-batch handling, DLQ alarms and encrypted notifications.",
+   "tags": [
+    "Terraform",
+    "AWS Lambda",
+    "EventBridge",
+    "Amazon SQS"
+   ]
+  },
+  "independent-projects/06-iam-governance.html": {
+   "num": "I-06",
+   "title": "IAM Governance and Cross-Account Access",
+   "sub": "Boundaries, MFA and access analysis",
+   "summary": "IAM governance implementation with a permission boundary, explicit cross-account trust, MFA, external ID, time-limited sessions and Access Analyzer.",
+   "tags": [
+    "Terraform",
+    "AWS IAM",
+    "AWS STS",
+    "Access Analyzer"
+   ]
+  },
+  "independent-projects/07-landing-zone-blueprint.html": {
+   "num": "I-07",
+   "title": "AWS Multi-Account Landing Zone Blueprint",
+   "sub": "Organizations, guardrails and audit logging",
+   "summary": "Safety-first Organizations blueprint with organizational units, an isolated SCP example and centralized KMS-encrypted organization CloudTrail evidence.",
+   "tags": [
+    "Terraform",
+    "AWS Organizations",
+    "Control Tower",
+    "CloudTrail"
+   ]
+  },
+  "personal-projects/farmer-buddy/index.html": {
+   "num": "P-01",
+   "title": "Farmer Buddy Legacy Modernization",
+   "sub": "Personal Agriculture Platform Project",
+   "summary": "Analyzed two historical source snapshots, removed secrets and personal data, rebuilt the missing SQL schema, restored repeatable IIS compilation, added initial authentication and upload safeguards, and documented the full modernization roadmap.",
+   "tags": [
+    "ASP.NET",
+    "C#",
+    "SQL Server",
+    "IIS",
+    "Security",
+    "draw.io"
+   ]
+  }
+ }
+}

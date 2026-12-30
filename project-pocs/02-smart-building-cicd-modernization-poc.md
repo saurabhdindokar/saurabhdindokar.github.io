@@ -17,23 +17,11 @@ Public-safe work sample for moving release flow from a traditional Jenkins-heavy
 - Manual dependency on one CI/CD path increased operational risk during repeated deployments.
 - The team needed documented plan-only migration steps that could be reviewed before production implementation.
 
-## Mermaid Architecture Diagram
+## Architecture Diagram
 
-```mermaid
-flowchart LR
-  Git[Source Repository] --> Pipeline[AWS CodePipeline]
-  Pipeline --> CodeBuild[AWS CodeBuild]
-  CodeBuild --> Unit[Build / Unit Checks]
-  Unit --> Image[Docker Image]
-  Image --> ECR[Amazon ECR]
-  CodeBuild --> Artifact[S3 Build Artifacts]
-  Pipeline --> Deploy[ECS/EKS Deployment Stage]
-  Deploy --> Env[Dev / Staging / Production]
-  Env --> CW[CloudWatch Logs]
-  IAM[IAM Roles and Least Privilege] --> Pipeline
-  IAM --> CodeBuild
-  Manual[Manual Approval Gate] --> Deploy
-```
+![CI/CD Modernization and Release Control architecture diagram](../assets/diagrams/project-02-smart-building-cicd-modernization.svg)
+
+*Editable source: [project-02-smart-building-cicd-modernization.drawio](../assets/diagrams/project-02-smart-building-cicd-modernization.drawio)*
 
 ## My Responsibilities
 

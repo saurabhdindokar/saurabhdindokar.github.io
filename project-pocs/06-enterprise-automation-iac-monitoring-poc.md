@@ -17,23 +17,11 @@ Public-safe work sample covering Terraform, Ansible, Jenkins, Helm, Kubernetes, 
 - The team needed structured automation for provisioning, configuration, deployment, and monitoring support.
 - Operational knowledge needed to be captured in reusable documentation and validation checklists.
 
-## Mermaid Architecture Diagram
+## Architecture Diagram
 
-```mermaid
-flowchart TB
-  Engineer[DevOps Engineer] --> Terraform[Terraform IaC]
-  Terraform --> AWS[AWS Infrastructure]
-  Engineer --> Ansible[Ansible Configuration]
-  Ansible --> Servers[Servers / Nodes]
-  Git[Git Repository] --> Jenkins[Jenkins Pipeline]
-  Jenkins --> Docker[Docker Build]
-  Docker --> Registry[Container Registry]
-  Registry --> Helm[Helm Release]
-  Helm --> K8s[Kubernetes Cluster]
-  K8s --> Logs[ELK / Elasticsearch Logs]
-  K8s --> Metrics[Monitoring Dashboards]
-  Scripts[Shell Scripts] --> Backup[Backup / Maintenance Jobs]
-```
+![Infrastructure as Code and Monitoring Automation architecture diagram](../assets/diagrams/project-06-enterprise-automation-iac-monitoring.svg)
+
+*Editable source: [project-06-enterprise-automation-iac-monitoring.drawio](../assets/diagrams/project-06-enterprise-automation-iac-monitoring.drawio)*
 
 ## My Responsibilities
 

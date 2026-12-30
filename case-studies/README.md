@@ -18,24 +18,9 @@ The main engineering focus was to make the platform ready for Kubernetes operati
 
 ### Architecture Diagram
 
-```mermaid
-flowchart LR
-  Dev[Developer Commit] --> Jenkins[Jenkins CI/CD]
-  Jenkins --> Nexus[Nexus / Build Artifacts]
-  Jenkins --> ECR[Amazon ECR]
-  ECR --> EKS[AWS EKS Cluster]
-  ALB[Application Load Balancer] --> Ingress[AWS Load Balancer Controller]
-  Ingress --> EKS
-  EKS --> Scala[Scala Services]
-  EKS --> Node[Node.js Services]
-  EKS --> Java[Java Services]
-  EKS --> Angular[Angular Web]
-  EKS --> Kafka[Kafka / Zookeeper]
-  EKS --> ES[Elasticsearch]
-  EKS --> Mongo[MongoDB]
-  EKS --> CW[CloudWatch Logs / Metrics]
-  Argo[ArgoCD Desired State] --> EKS
-```
+![On-Prem to AWS EKS Migration architecture diagram](../assets/diagrams/project-01-smart-building-eks-migration.svg)
+
+*Editable source: [project-01-smart-building-eks-migration.drawio](../assets/diagrams/project-01-smart-building-eks-migration.drawio)*
 
 ### Problem
 
@@ -71,20 +56,9 @@ This project focused on documenting and improving the migration path from Jenkin
 
 ### CI/CD Flow Diagram
 
-```mermaid
-flowchart LR
-  Repo[Git Repository] --> Trigger[Pipeline Trigger]
-  Trigger --> Jenkins[Jenkins Existing Flow]
-  Trigger --> CodePipeline[AWS CodePipeline Target Flow]
-  CodePipeline --> CodeBuild[AWS CodeBuild]
-  CodeBuild --> Docker[Docker Build / Tag]
-  Docker --> ECR[Amazon ECR]
-  CodeBuild --> S3[S3 Artifacts]
-  ECR --> Deploy[EKS / ECS Deployment]
-  Deploy --> Logs[CloudWatch Logs]
-  IAM[IAM Roles / Policies] --> CodePipeline
-  IAM --> CodeBuild
-```
+![CI/CD Modernization and Release Control architecture diagram](../assets/diagrams/project-02-smart-building-cicd-modernization.svg)
+
+*Editable source: [project-02-smart-building-cicd-modernization.drawio](../assets/diagrams/project-02-smart-building-cicd-modernization.drawio)*
 
 ### Problem
 
@@ -117,20 +91,9 @@ This work improved operational readiness for monitoring, alerting, backup planni
 
 ### Operations Diagram
 
-```mermaid
-flowchart TB
-  Apps[Applications / Services] --> Logs[CloudWatch Logs]
-  Apps --> Metrics[CloudWatch Metrics]
-  Logs --> Alarms[Alarms / Notifications]
-  Jenkins[Jenkins Server] --> Snapshots[EBS Snapshot Backup Plan]
-  ES[Elasticsearch] --> ESBackup[Snapshot / Data Migration Notes]
-  Mongo[MongoDB] --> MongoBackup[Backup / Restore Runbook]
-  PV[Kubernetes Persistent Volumes] --> PVBackup[PV Backup Planning]
-  Logs --> Retention[Retention Policy / Cost Control]
-  Alarms --> Runbooks[Incident Runbooks]
-  ESBackup --> Runbooks
-  MongoBackup --> Runbooks
-```
+![Monitoring, Backup and Cost Optimization architecture diagram](../assets/diagrams/project-03-smart-building-monitoring-backup.svg)
+
+*Editable source: [project-03-smart-building-monitoring-backup.drawio](../assets/diagrams/project-03-smart-building-monitoring-backup.drawio)*
 
 ### Problem
 
@@ -165,22 +128,9 @@ The target architecture used managed AWS services such as ECS/Fargate, ECR, ALB,
 
 ### Architecture Diagram
 
-```mermaid
-flowchart TB
-  Users[Users] --> Route53[Route 53]
-  Route53 --> CDN[CloudFront]
-  CDN --> S3[S3 Frontend Hosting]
-  Route53 --> ALB[Application Load Balancer]
-  ALB --> ECS[ECS Fargate Services]
-  ECS --> ECR[Amazon ECR Images]
-  ECS --> DocDB[DocumentDB]
-  ECS --> RDS[RDS PostgreSQL]
-  ECS --> Redis[ElastiCache Redis]
-  ECS --> Secrets[Secrets Manager]
-  ECS --> CW[CloudWatch Logs / Metrics]
-  WAF[AWS WAF] --> CDN
-  WAF --> ALB
-```
+![AWS ECS/Fargate Migration architecture diagram](../assets/diagrams/project-04-iot-healthcare-ecs-migration.svg)
+
+*Editable source: [project-04-iot-healthcare-ecs-migration.drawio](../assets/diagrams/project-04-iot-healthcare-ecs-migration.drawio)*
 
 ### Problem
 
@@ -212,19 +162,9 @@ This project focused on deployment planning and documentation for a Windows-base
 
 ### Deployment Diagram
 
-```mermaid
-flowchart LR
-  Users[Users] --> DNS[DNS / Domain]
-  DNS --> IIS[IIS on Windows Server]
-  IIS --> DotNet[.NET Core Application]
-  IIS --> WP[WordPress Site]
-  DotNet --> DB[(SQL Server / MySQL)]
-  WP --> DB
-  Server[Windows EC2 / Server] --> CW[CloudWatch Agent / Dashboard]
-  Backup[Database Backup Process] --> Storage[Backup Storage]
-  Admin[Admin / DevOps] --> PowerShell[PowerShell / Remote Execution]
-  PowerShell --> IIS
-```
+![Windows IIS and AWS Hybrid Deployment architecture diagram](../assets/diagrams/project-05-fitness-wellness-windows-iis.svg)
+
+*Editable source: [project-05-fitness-wellness-windows-iis.drawio](../assets/diagrams/project-05-fitness-wellness-windows-iis.drawio)*
 
 ### Problem
 
@@ -255,21 +195,9 @@ This project covered infrastructure provisioning, CI administration, configurati
 
 ### IaC And Operations Diagram
 
-```mermaid
-flowchart TB
-  Git[Git Repository] --> Jenkins[Jenkins CI]
-  Jenkins --> Deploy[Deployment Automation]
-  Terraform[Terraform IaC] --> Dev[Dev Environment]
-  Terraform --> QA[QA Environment]
-  Terraform --> Stage[Stage Environment]
-  Ansible[Ansible Configuration] --> Dev
-  Ansible --> QA
-  Ansible --> Stage
-  Helm[Helm Packages] --> K8s[Kubernetes / Microservices]
-  Apps[Applications] --> ELK[ELK / Elasticsearch Logs]
-  Apps --> Grafana[Dashboards / Monitoring]
-  Shell[Shell Scripts] --> Ops[Daily Operations]
-```
+![Infrastructure as Code and Monitoring Automation architecture diagram](../assets/diagrams/project-06-enterprise-automation-iac-monitoring.svg)
+
+*Editable source: [project-06-enterprise-automation-iac-monitoring.drawio](../assets/diagrams/project-06-enterprise-automation-iac-monitoring.drawio)*
 
 ### Problem
 
@@ -302,20 +230,9 @@ This project involved production support and DevOps activities around applicatio
 
 ### Support And Delivery Diagram
 
-```mermaid
-flowchart LR
-  Developers[Developers] --> GitHub[GitHub Repositories]
-  GitHub --> Jenkins[Jenkins Master / Agents]
-  Jenkins --> Docker[Docker Images]
-  Docker --> K8s[Kubernetes]
-  K8s --> App[Application Workloads]
-  App --> Prom[Prometheus]
-  Prom --> Grafana[Grafana Dashboards]
-  App --> S3[S3 Files / Backups]
-  Terraform[Terraform Backend Versioning] --> S3
-  Ops[Release Support] --> Jenkins
-  Ops --> K8s
-```
+![Kubernetes Monitoring and Release Support architecture diagram](../assets/diagrams/project-07-digital-media-kubernetes-monitoring.svg)
+
+*Editable source: [project-07-digital-media-kubernetes-monitoring.drawio](../assets/diagrams/project-07-digital-media-kubernetes-monitoring.drawio)*
 
 ### Problem
 

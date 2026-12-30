@@ -1,36 +1,46 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>README</title>
-  <script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-    mermaid.initialize({ startOnLoad: true, theme: "base" });
-  </script>
-  <style>
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #111827; background: #f4f6f8; line-height: 1.55; }
-    main { max-width: 1080px; margin: 0 auto; padding: 28px; background: #fff; min-height: 100vh; }
-    h1 { color: #102a43; border-bottom: 3px solid #0f766e; padding-bottom: 8px; }
-    h2 { color: #1f4e79; margin-top: 28px; }
-    h3 { color: #17324d; margin-top: 22px; }
-    p, li { font-size: 14.5px; }
-    code { background: #eef2f7; padding: 2px 5px; border-radius: 4px; font-family: Consolas, "Courier New", monospace; }
-    pre { background: #0f172a; color: #e5e7eb; border-radius: 8px; padding: 14px; overflow-x: auto; }
-    pre code { background: transparent; color: inherit; padding: 0; }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
-    th, td { border: 1px solid #d7dee8; padding: 9px; text-align: left; vertical-align: top; }
-    th { background: #eef5fb; }
-    .diagram { overflow-x: auto; border: 1px solid #d7dee8; border-radius: 8px; padding: 14px; background: #fff; margin: 12px 0; }
-    .mermaid { min-width: 760px; }
-  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>POC blueprints | Saurabh Dindokar</title>
+  <meta name="description" content="Planned proof-of-concept labs that can be built with dummy applications and data. These are plans, not finished work.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="canonical" href="https://saurabhdindokar.github.io/pocs/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261230">
+  <link rel="stylesheet" href="../assets/css/cosmos.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saurabh Dindokar · Platform Engineering">
+  <meta property="og:title" content="POC blueprints | Saurabh Dindokar">
+  <meta property="og:description" content="Planned proof-of-concept labs that can be built with dummy applications and data. These are plans, not finished work.">
+  <meta property="og:url" content="https://saurabhdindokar.github.io/pocs/">
+  <meta property="og:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="POC blueprints | Saurabh Dindokar">
+  <meta name="twitter:description" content="Planned proof-of-concept labs that can be built with dummy applications and data. These are plans, not finished work.">
+  <meta name="twitter:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "POC blueprints", "url": "https://saurabhdindokar.github.io/pocs/", "author": {"@type": "Person", "name": "Saurabh Dindokar", "url": "https://saurabhdindokar.github.io/"}}</script>
+  <script defer src="../assets/js/site.js?v=20261230"></script>
+  <script type="module" src="../assets/3d/cosmos.js"></script>
 </head>
 <body>
-  <main>
-<h1>Expanded Public-Safe POC Blueprints</h1>
-<p>These POCs are public-safe and can be implemented in a personal GitHub portfolio. They should be built with dummy applications, dummy data, sanitized diagrams, and no client names.</p>
-<h2>POC 01. EKS Microservices Health Check and Probe Standardization</h2>
-<h3>Purpose</h3>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">SD</span><span>Saurabh Dindokar</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav aria-label="Main"><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../platform-work/index.html">KSB Tech work</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../golden-path/index.html">Golden path</a></li><li><a href="../sre/index.html">SRE</a></li><li><a href="../aiops/index.html">AIOps</a></li><li><a href="../decisions/index.html">Decisions</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="../index.html">Home</a> / POC blueprints</p><div class="chip-row"><span class="chip chip-ref">Reference design (not deployed)</span></div><h1>POC blueprints</h1><p class="lead">Planned proof-of-concept labs that can be built with dummy applications and data. These are plans, not finished work.</p></div></section><section class="section"><div class="wrap read"><details class="acc"><summary>POC 01. EKS Microservices Health Check and Probe Standardization</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Demonstrate how a multi-service platform can be made more stable by adding service-level health endpoints and Kubernetes liveness/readiness probes.</p>
 <h3>Scope</h3>
 <ul>
@@ -45,9 +55,7 @@
 <li>Health-check behavior documentation.</li>
 <li>Before/after explanation showing why pod-level health checks matter.</li>
 <h3>Portfolio Value</h3>
-<p>This directly reflects real work on stabilizing a large platform with multiple application stacks and Kubernetes pod-level health validation.</p>
-<h2>POC 02. AWS EKS Path-Based Routing for Multi-Service Platform</h2>
-<h3>Purpose</h3>
+<p>This directly reflects real work on stabilizing a large platform with multiple application stacks and Kubernetes pod-level health validation.</p></div></details><details class="acc"><summary>POC 02. AWS EKS Path-Based Routing for Multi-Service Platform</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Show how many backend services can be exposed through one controlled entry point using ALB ingress and path-based routing.</p>
 <h3>Scope</h3>
 <li>Create 5 to 8 dummy services.</li>
@@ -60,9 +68,7 @@
 <li>Routing diagram.</li>
 <li>Troubleshooting checklist.</li>
 <h3>Portfolio Value</h3>
-<p>Demonstrates platform routing design for a real multi-service application estate without exposing internal routes.</p>
-<h2>POC 03. Jenkins to systemd Release Automation with Rollback</h2>
-<h3>Purpose</h3>
+<p>Demonstrates platform routing design for a real multi-service application estate without exposing internal routes.</p></div></details><details class="acc"><summary>POC 03. Jenkins to systemd Release Automation with Rollback</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Demonstrate a reliable deployment model for Linux services using Jenkins, release directories, current/previous symlinks, systemd, and rollback.</p>
 <h3>Scope</h3>
 <li>Use a dummy backend service.</li>
@@ -76,9 +82,7 @@
 <li>deploy and rollback scripts.</li>
 <li>Runbook with validation and rollback steps.</li>
 <h3>Portfolio Value</h3>
-<p>Reflects real release automation and server stabilization work where manual terminal sessions were replaced by managed services and rollback-aware deployment.</p>
-<h2>POC 04. ECS Fargate Application Modernization</h2>
-<h3>Purpose</h3>
+<p>Reflects real release automation and server stabilization work where manual terminal sessions were replaced by managed services and rollback-aware deployment.</p></div></details><details class="acc"><summary>POC 04. ECS Fargate Application Modernization</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Show how a manually deployed backend can be containerized and moved to ECS Fargate with ECR, ALB, CloudWatch, and Secrets Manager.</p>
 <h3>Scope</h3>
 <li>Build a sample API container.</li>
@@ -93,9 +97,7 @@
 <li>ALB/service design notes.</li>
 <li>Deployment runbook.</li>
 <h3>Portfolio Value</h3>
-<p>Matches healthcare platform modernization work using ECS/Fargate and AWS managed services.</p>
-<h2>POC 05. Active-Passive DR with Global Accelerator Concept</h2>
-<h3>Purpose</h3>
+<p>Matches healthcare platform modernization work using ECS/Fargate and AWS managed services.</p></div></details><details class="acc"><summary>POC 05. Active-Passive DR with Global Accelerator Concept</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Create a sanitized DR blueprint showing primary and standby regions, health monitoring, validation, and traffic switch using AWS Global Accelerator.</p>
 <h3>Scope</h3>
 <li>Draw primary/standby region diagram.</li>
@@ -109,9 +111,7 @@
 <li>Validation checklist.</li>
 <li>Risk register.</li>
 <h3>Portfolio Value</h3>
-<p>Demonstrates cloud resilience design and the ability to reason about active-passive versus active-active tradeoffs.</p>
-<h2>POC 06. Membership SaaS Deployment Automation with Jenkins, S3, SSM, and CloudFormation</h2>
-<h3>Purpose</h3>
+<p>Demonstrates cloud resilience design and the ability to reason about active-passive versus active-active tradeoffs.</p></div></details><details class="acc"><summary>POC 06. Membership SaaS Deployment Automation with Jenkins, S3, SSM, and CloudFormation</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Show a controlled deployment model where an admin portal triggers Jenkins, Jenkins stores artifacts in S3, and AWS SSM performs server-side deployment.</p>
 <h3>Scope</h3>
 <li>Create dummy Super Admin deployment request flow.</li>
@@ -126,9 +126,7 @@
 <li>SSM execution scripts.</li>
 <li>First-time deploy and redeploy runbooks.</li>
 <h3>Portfolio Value</h3>
-<p>Reflects real membership platform deployment automation without disclosing internal code or client names.</p>
-<h2>POC 07. Linux .NET Application Deployment Behind Nginx and systemd</h2>
-<h3>Purpose</h3>
+<p>Reflects real membership platform deployment automation without disclosing internal code or client names.</p></div></details><details class="acc"><summary>POC 07. Linux .NET Application Deployment Behind Nginx and systemd</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Demonstrate a Linux-first deployment pattern for ASP.NET Core using Nginx reverse proxy, systemd, health checks, and rollback.</p>
 <h3>Scope</h3>
 <li>Deploy a sample .NET API or dummy service.</li>
@@ -142,9 +140,7 @@
 <li>Deployment script.</li>
 <li>Health-check runbook.</li>
 <h3>Portfolio Value</h3>
-<p>Matches Linux-first deployment work on a cloud-based membership platform.</p>
-<h2>POC 08. CRM AWS Deployment with Terraform, Nginx, FastAPI, React, RDS, and S3</h2>
-<h3>Purpose</h3>
+<p>Matches Linux-first deployment work on a cloud-based membership platform.</p></div></details><details class="acc"><summary>POC 08. CRM AWS Deployment with Terraform, Nginx, FastAPI, React, RDS, and S3</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Build a clean low-cost AWS deployment pattern for a lightweight enterprise automation application.</p>
 <h3>Scope</h3>
 <li>Terraform skeleton for EC2, RDS MySQL, S3, IAM, and security groups.</li>
@@ -160,9 +156,7 @@
 <li>Bitbucket pipeline example.</li>
 <li>Deployment and migration checklist.</li>
 <h3>Portfolio Value</h3>
-<p>Demonstrates practical AWS infrastructure and application deployment for small-to-medium business applications.</p>
-<h2>POC 09. Elasticsearch Retention and S3 Archive Workflow</h2>
-<h3>Purpose</h3>
+<p>Demonstrates practical AWS infrastructure and application deployment for small-to-medium business applications.</p></div></details><details class="acc"><summary>POC 09. Elasticsearch Retention and S3 Archive Workflow</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Demonstrate how operational data growth can be controlled using retention rules, archive/export workflow, and restore documentation.</p>
 <h3>Scope</h3>
 <li>Create dummy Elasticsearch indexes.</li>
@@ -176,9 +170,7 @@
 <li>Restore runbook.</li>
 <li>Monitoring checklist.</li>
 <h3>Portfolio Value</h3>
-<p>Reflects operational work around large data/search systems and cloud storage governance.</p>
-<h2>POC 10. AWS Cloud Operations Handover Pack</h2>
-<h3>Purpose</h3>
+<p>Reflects operational work around large data/search systems and cloud storage governance.</p></div></details><details class="acc"><summary>POC 10. AWS Cloud Operations Handover Pack</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Create a reusable handover template for any AWS project covering architecture, access, deployment, monitoring, backup, incident response, DR, cost, and known risks.</p>
 <h3>Scope</h3>
 <li>Build a sample handover pack for a dummy AWS application.</li>
@@ -192,9 +184,7 @@
 <li>Backup and restore checklist.</li>
 <li>Cost review template.</li>
 <h3>Portfolio Value</h3>
-<p>Shows operational maturity beyond simple deployment work.</p>
-<h2>POC 11. ArgoCD GitOps Drift Detection for EKS</h2>
-<h3>Purpose</h3>
+<p>Shows operational maturity beyond simple deployment work.</p></div></details><details class="acc"><summary>POC 11. ArgoCD GitOps Drift Detection for EKS</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Demonstrate desired-state deployment and drift detection for EKS workloads using ArgoCD.</p>
 <h3>Scope</h3>
 <li>Store Kubernetes manifests in Git.</li>
@@ -208,9 +198,7 @@
 <li>Drift detection screenshots or sanitized logs.</li>
 <li>Sync and rollback notes.</li>
 <h3>Portfolio Value</h3>
-<p>Reflects real-world GitOps thinking for Kubernetes environments.</p>
-<h2>POC 12. Mobile App CI/CD Signing and Internal Test Release</h2>
-<h3>Purpose</h3>
+<p>Reflects real-world GitOps thinking for Kubernetes environments.</p></div></details><details class="acc"><summary>POC 12. Mobile App CI/CD Signing and Internal Test Release</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Demonstrate a secure mobile build and release pipeline pattern using dummy mobile code and placeholder signing assets.</p>
 <h3>Scope</h3>
 <li>Use a dummy Flutter or Android project.</li>
@@ -224,9 +212,7 @@
 <li>Build artifact folder structure.</li>
 <li>Internal test release runbook.</li>
 <h3>Portfolio Value</h3>
-<p>Shows CI/CD capability beyond backend deployments, while keeping real mobile app details private.</p>
-<h2>POC 13. Windows Workload on Kubernetes/EKS Design Lab</h2>
-<h3>Purpose</h3>
+<p>Shows CI/CD capability beyond backend deployments, while keeping real mobile app details private.</p></div></details><details class="acc"><summary>POC 13. Windows Workload on Kubernetes/EKS Design Lab</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Demonstrate hybrid Kubernetes workload planning for Linux and Windows workloads.</p>
 <h3>Scope</h3>
 <li>Document Linux and Windows node-group model.</li>
@@ -239,9 +225,7 @@
 <li>Troubleshooting guide.</li>
 <li>Support runbook.</li>
 <h3>Portfolio Value</h3>
-<p>Reflects experience with platforms that cannot be treated as pure Linux container workloads.</p>
-<h2>POC 14. S3 Glacier Restore and Validation Runbook</h2>
-<h3>Purpose</h3>
+<p>Reflects experience with platforms that cannot be treated as pure Linux container workloads.</p></div></details><details class="acc"><summary>POC 14. S3 Glacier Restore and Validation Runbook</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Demonstrate archive and restore discipline for cloud object storage.</p>
 <h3>Scope</h3>
 <li>Create a dummy S3 lifecycle policy.</li>
@@ -254,9 +238,7 @@
 <li>Validation checklist.</li>
 <li>Cost and timing notes.</li>
 <h3>Portfolio Value</h3>
-<p>Shows backup/restore maturity, which is important for production cloud operations.</p>
-<h2>POC 15. WordPress /blog Automation Behind Nginx for SaaS Tenant</h2>
-<h3>Purpose</h3>
+<p>Shows backup/restore maturity, which is important for production cloud operations.</p></div></details><details class="acc"><summary>POC 15. WordPress /blog Automation Behind Nginx for SaaS Tenant</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Demonstrate automated WordPress deployment under a <code>/blog</code> path behind Nginx for a SaaS-style tenant application.</p>
 <h3>Scope</h3>
 <li>Deploy dummy main app behind Nginx.</li>
@@ -271,9 +253,7 @@
 <li>Jenkins pipeline example.</li>
 <li>Validation runbook.</li>
 <h3>Portfolio Value</h3>
-<p>Matches the membership platform&#39;s pending WordPress automation area and turns it into a public-safe POC.</p>
-<h2>POC 16. AWS Presales and FTR Evidence Pack Generator</h2>
-<h3>Purpose</h3>
+<p>Matches the membership platform's pending WordPress automation area and turns it into a public-safe POC.</p></div></details><details class="acc"><summary>POC 16. AWS Presales and FTR Evidence Pack Generator</summary><div class="acc-body"><h3>Purpose</h3>
 <p>Create a reusable pack for AWS readiness, presales, FTR-style evidence, and case-study preparation.</p>
 <h3>Scope</h3>
 <li>Build templates for architecture, controls, monitoring, backup, DR, security, and support.</li>
@@ -286,8 +266,13 @@
 <li>Review tracker.</li>
 <li>Readiness dashboard or Markdown index.</li>
 <h3>Portfolio Value</h3>
-<p>Shows DevOps plus presales maturity: not only building systems, but also documenting them for review, handover, and business positioning.</p>
+<p>Shows DevOps plus presales maturity: not only building systems, but also documenting them for review, handover, and business positioning.</p></div></details></div></section>
   </main>
-<script src="../assets/3d/embed-3d.js"></script>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>&copy; 2026 Saurabh Dindokar · Platform Engineer at KSB Tech · Pune, India</span>
+      <span><a href="https://github.com/saurabhdindokar" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/saurabhdindokar/" rel="me">LinkedIn</a> · <a href="mailto:sirdindokar@gmail.com">Email</a> · <a href="../site-readme.html">About this site</a></span>
+    </div>
+  </footer>
 </body>
 </html>

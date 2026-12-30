@@ -17,28 +17,11 @@ Public-safe DevOps work sample showing a full migration from on-prem/self-manage
 - Multiple services, including Scala, Node.js, Java, and Angular components, needed containerization and Kubernetes deployment standards from scratch.
 - The migration required CI/CD automation, GitOps deployment control, ALB ingress routing, ECR image management, health checks, monitoring, rollback planning, and production handover documentation.
 
-## Mermaid Architecture Diagram
+## Architecture Diagram
 
-```mermaid
-flowchart LR
-  OnPrem[On-Prem / Self-Managed Servers] --> Assess[Discovery and Migration Planning]
-  Assess --> Dockerfiles[Dockerfiles for Scala, Node.js, Java, Angular]
-  Dockerfiles --> Jenkins[Jenkins CI/CD Pipeline]
-  Jenkins --> Build[Build, Test, Docker Tag]
-  Build --> ECR[Amazon ECR]
-  ECR --> Manifests[Kubernetes Manifests and Helm/GitOps Repo]
-  Manifests --> Argo[ArgoCD Sync]
-  Argo --> EKS[AWS EKS Cluster]
-  ALB[Application Load Balancer] --> Ingress[AWS Load Balancer Controller]
-  Ingress --> Services[Kubernetes Services]
-  Services --> Scala[Scala Service]
-  Services --> Node[Node.js Service]
-  Services --> Java[Java Service]
-  Services --> Angular[Angular Web App]
-  EKS --> Probes[Liveness and Readiness Probes]
-  EKS --> CW[CloudWatch Logs and Metrics]
-  EKS --> Runbook[Rollback, Handover and Support Runbook]
-```
+![On-Prem to AWS EKS Migration architecture diagram](../assets/diagrams/project-01-smart-building-eks-migration.svg)
+
+*Editable source: [project-01-smart-building-eks-migration.drawio](../assets/diagrams/project-01-smart-building-eks-migration.drawio)*
 
 ## My Responsibilities
 

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>AI-assisted operations (AIOps) | Saurabh Dindokar</title>
+  <meta name="description" content="Metrics, logs and events to anomaly detection, alert grouping and an AI summary with a suggested runbook, with human approval and an audit log.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="canonical" href="https://saurabhdindokar.github.io/aiops/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261230">
+  <link rel="stylesheet" href="../assets/css/cosmos.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saurabh Dindokar · Platform Engineering">
+  <meta property="og:title" content="AI-assisted operations (AIOps) | Saurabh Dindokar">
+  <meta property="og:description" content="Metrics, logs and events to anomaly detection, alert grouping and an AI summary with a suggested runbook, with human approval and an audit log.">
+  <meta property="og:url" content="https://saurabhdindokar.github.io/aiops/">
+  <meta property="og:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI-assisted operations (AIOps) | Saurabh Dindokar">
+  <meta name="twitter:description" content="Metrics, logs and events to anomaly detection, alert grouping and an AI summary with a suggested runbook, with human approval and an audit log.">
+  <meta name="twitter:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AI-assisted operations (AIOps)", "url": "https://saurabhdindokar.github.io/aiops/", "author": {"@type": "Person", "name": "Saurabh Dindokar", "url": "https://saurabhdindokar.github.io/"}}</script>
+  <script defer src="../assets/js/site.js?v=20261230"></script>
+  <script type="module" src="../assets/3d/cosmos.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">SD</span><span>Saurabh Dindokar</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav aria-label="Main"><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../platform-work/index.html">KSB Tech work</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../golden-path/index.html">Golden path</a></li><li><a href="../sre/index.html">SRE</a></li><li><a href="../aiops/index.html" aria-current="page">AIOps</a></li><li><a href="../decisions/index.html">Decisions</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="../index.html">Home</a> / AI-assisted operations (AIOps)</p><div class="chip-row"><span class="chip chip-ref">Reference design (not deployed)</span><span class="chip chip-learn">Learning now</span></div><h1>AI-assisted operations (AIOps)</h1><p class="lead">Metrics, logs and events to anomaly detection, alert grouping and an AI summary with a suggested runbook, with human approval and an audit log.</p></div></section>
+    <section class="doc-section" id="flow"><div class="wrap"><div class="read"><h2>From signals to an approved action</h2>
+      <p class="note">Reference design and a learning topic. I have not built or run this system. No action happens without human approval.</p></div>
+      <figure class="diagram"><a class="zoom" href="../assets/diagrams/aiops-assisted-operations.svg" aria-label="Open the full-size diagram: AIOps flow: metrics, logs and events are collected, anomalies detected and alerts grouped, an AI summary suggests a runbook, a human approves the action, and every step is logged"><img src="../assets/diagrams/aiops-assisted-operations.svg" alt="AIOps flow: metrics, logs and events are collected, anomalies detected and alerts grouped, an AI summary suggests a runbook, a human approves the action, and every step is logged" width="1031" height="519" loading="lazy" decoding="async"></a><figcaption><span>Reference design. Drawn in draw.io with official AWS and Kubernetes icons.</span><span class="phone-hint">Tap the diagram to open it full size.</span><a href="../assets/diagrams/aiops-assisted-operations.drawio" download>Download the editable draw.io file</a></figcaption></figure></div></section>
+    <section class="doc-section" id="stages"><div class="wrap read"><h2>Stages</h2>
+      <div class="table-wrap"><table><thead><tr><th>Stage</th><th>What happens</th><th>Guardrail</th></tr></thead><tbody>
+      <tr><td>Collect</td><td>Metrics, logs, events and deployment changes in one place, with shared labels such as service and environment</td><td>Only the data the use case needs</td></tr>
+      <tr><td>Detect</td><td>Anomaly detection on key metrics compares now with normal behaviour</td><td>Start with a few signals; review false alarms</td></tr>
+      <tr><td>Group</td><td>Alerts for the same service and time window become one incident</td><td>Grouping rules are readable and versioned</td></tr>
+      <tr><td>Summarise</td><td>An AI summary explains what changed and suggests a runbook from a curated library</td><td>Suggestions link to their sources</td></tr>
+      <tr><td>Approve</td><td>A person reads the summary and approves, edits or rejects the step</td><td>No automatic action in production</td></tr>
+      <tr><td>Act and record</td><td>The approved runbook step runs; the result and the decision are logged</td><td>Audit log for every step</td></tr>
+      </tbody></table></div></div></section>
+    <section class="doc-section" id="risks"><div class="wrap read"><h2>Risks and controls</h2>
+      <dl class="kv"><dt>Wrong suggestions</dt><dd>A human approves every action; suggestions show their sources; rejected suggestions are reviewed.</dd>
+      <dt>Data privacy</dt><dd>Mask personal and secret data before it reaches a model; keep data in approved regions and services.</dd>
+      <dt>Access limits</dt><dd>The assistant reads with least privilege and cannot change production by itself.</dd>
+      <dt>Audit log</dt><dd>Every summary, suggestion, approval and action is recorded with who and when.</dd></dl></div></section>
+    <section class="doc-section" id="learning"><div class="wrap read"><h2>What I am learning now</h2>
+      <ul><li>How anomaly detection on metrics works and where it gives false alarms.</li>
+      <li>How to group alerts by service and time window.</li>
+      <li>How to write runbooks that a person and an assistant can both follow.</li></ul>
+      <p>Related: <a href="../sre/index.html">SRE practice</a> and <a href="../platform-work/index.html#observability">observability work at KSB Tech</a> (in progress).</p></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>&copy; 2026 Saurabh Dindokar · Platform Engineer at KSB Tech · Pune, India</span>
+      <span><a href="https://github.com/saurabhdindokar" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/saurabhdindokar/" rel="me">LinkedIn</a> · <a href="mailto:sirdindokar@gmail.com">Email</a> · <a href="../site-readme.html">About this site</a></span>
+    </div>
+  </footer>
+</body>
+</html>

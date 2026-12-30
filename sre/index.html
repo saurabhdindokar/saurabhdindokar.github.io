@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>SRE practice: SLOs, alerts and incidents | Saurabh Dindokar</title>
+  <meta name="description" content="Example SLIs and SLOs, an error budget policy, alert design, an incident flow and a blameless postmortem template.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="canonical" href="https://saurabhdindokar.github.io/sre/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261230">
+  <link rel="stylesheet" href="../assets/css/cosmos.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saurabh Dindokar · Platform Engineering">
+  <meta property="og:title" content="SRE practice: SLOs, alerts and incidents | Saurabh Dindokar">
+  <meta property="og:description" content="Example SLIs and SLOs, an error budget policy, alert design, an incident flow and a blameless postmortem template.">
+  <meta property="og:url" content="https://saurabhdindokar.github.io/sre/">
+  <meta property="og:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SRE practice: SLOs, alerts and incidents | Saurabh Dindokar">
+  <meta name="twitter:description" content="Example SLIs and SLOs, an error budget policy, alert design, an incident flow and a blameless postmortem template.">
+  <meta name="twitter:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SRE practice: SLOs, alerts and incidents", "url": "https://saurabhdindokar.github.io/sre/", "author": {"@type": "Person", "name": "Saurabh Dindokar", "url": "https://saurabhdindokar.github.io/"}}</script>
+  <script defer src="../assets/js/site.js?v=20261230"></script>
+  <script type="module" src="../assets/3d/cosmos.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">SD</span><span>Saurabh Dindokar</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav aria-label="Main"><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../platform-work/index.html">KSB Tech work</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../golden-path/index.html">Golden path</a></li><li><a href="../sre/index.html" aria-current="page">SRE</a></li><li><a href="../aiops/index.html">AIOps</a></li><li><a href="../decisions/index.html">Decisions</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="../index.html">Home</a> / SRE practice: SLOs, alerts and incidents</p><div class="chip-row"><span class="chip chip-ref">Reference design (not deployed)</span></div><h1>SRE practice: SLOs, alerts and incidents</h1><p class="lead">Example SLIs and SLOs, an error budget policy, alert design, an incident flow and a blameless postmortem template.</p></div></section>
+    <section class="doc-section" id="loop"><div class="wrap"><div class="read"><h2>The reliability loop</h2>
+      <p class="note">Reference design, not a description of a live system. Every target on this page is an example, not a measured result.</p></div>
+      <figure class="diagram"><a class="zoom" href="../assets/diagrams/sre-reliability-loop.svg" aria-label="Open the full-size diagram: SRE loop: SLIs feed SLOs and an error budget, burn-rate alerts open incidents, postmortems feed improvements"><img src="../assets/diagrams/sre-reliability-loop.svg" alt="SRE loop: SLIs feed SLOs and an error budget, burn-rate alerts open incidents, postmortems feed improvements" width="997" height="396" loading="lazy" decoding="async"></a><figcaption><span>Reference design. Drawn in draw.io with official AWS and Kubernetes icons.</span><span class="phone-hint">Tap the diagram to open it full size.</span><a href="../assets/diagrams/sre-reliability-loop.drawio" download>Download the editable draw.io file</a></figcaption></figure></div></section>
+    <section class="doc-section" id="slos"><div class="wrap read"><h2>Example SLIs and SLOs</h2>
+      <div class="table-wrap"><table><thead><tr><th>SLI</th><th>How it is measured</th><th>Example SLO</th></tr></thead><tbody>
+      <tr><td>Availability</td><td>Successful requests divided by valid requests</td><td>99.5% over 28 days (example)</td></tr>
+      <tr><td>Latency</td><td>Share of requests answered faster than 300 ms</td><td>95% over 28 days (example)</td></tr>
+      <tr><td>Freshness</td><td>Share of records processed within 10 minutes of arrival</td><td>99% over 28 days (example)</td></tr>
+      <tr><td>Recoverability</td><td>Share of scheduled restore tests that pass</td><td>All scheduled tests pass (example)</td></tr>
+      </tbody></table></div>
+      <p>An SLI is measured from the user's side where possible. An SLO is a target for that SLI. The error budget is what the SLO allows to fail, for example 0.5% of requests over 28 days.</p></div></section>
+    <section class="doc-section" id="budget"><div class="wrap read"><h2>Error budget policy</h2>
+      <ul><li>Budget left: teams ship features at the normal pace.</li>
+      <li>Budget burning fast: the on-call engineer is paged and the team looks at recent changes first.</li>
+      <li>Budget spent: reliability work comes before new features until the SLO is met again.</li>
+      <li>Repeated misses: the SLO, the architecture or the alerting is reviewed with the service owner.</li>
+      <li>Planned maintenance and dependency failures are recorded, not hidden.</li></ul></div></section>
+    <section class="doc-section" id="alerts"><div class="wrap read"><h2>Alert design</h2>
+      <ul><li>Page a person only for user impact: fast error budget burn. Slow burn opens a ticket.</li>
+      <li>Alert on symptoms (errors, latency) before causes (CPU, memory).</li>
+      <li>Every alert has an owner, a runbook link and a dashboard link.</li>
+      <li>Noisy alerts are reviewed and either fixed, tuned or deleted.</li>
+      <li>Related alerts are grouped by service so one problem means one page.</li></ul></div></section>
+    <section class="doc-section" id="incidents"><div class="wrap read"><h2>Incident flow</h2>
+      <ol><li>Detect: an alert or a user report opens an incident.</li><li>Declare: name an incident lead and a communication owner.</li>
+      <li>Mitigate first: roll back, fail over or scale, then investigate.</li><li>Resolve and verify: confirm recovery with the SLI, not only with logs.</li>
+      <li>Learn: write a blameless postmortem and track the action items.</li></ol></div></section>
+    <section class="doc-section" id="postmortem"><div class="wrap read"><h2>Blameless postmortem template</h2>
+<pre><code>Title and date
+Summary: what happened and who was affected, in two or three sentences
+Impact: which SLOs were affected and how much error budget was used
+Timeline: detection, key decisions, mitigation, resolution
+Root causes and contributing factors (systems and processes, never people)
+What went well
+Where we were lucky
+Action items: owner, priority, due date, tracking link
+Follow-up review date</code></pre></div></section>
+    <section class="doc-section" id="related"><div class="wrap read"><h2>Where this connects to my work</h2>
+      <ul><li><a href="../platform-work/index.html#restore">Tested database restore at KSB Tech</a> (completed)</li>
+      <li><a href="../platform-work/index.html#observability">Observability and a simple health overview</a> (in progress)</li>
+      <li><a href="../project-pocs/03-smart-building-monitoring-backup-poc.html">Monitoring, backup and cost optimisation</a> (professional work)</li>
+      <li><a href="../project-pocs/07-digital-media-kubernetes-monitoring-poc.html">Kubernetes monitoring and release support</a> (professional work)</li></ul></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>&copy; 2026 Saurabh Dindokar · Platform Engineer at KSB Tech · Pune, India</span>
+      <span><a href="https://github.com/saurabhdindokar" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/saurabhdindokar/" rel="me">LinkedIn</a> · <a href="mailto:sirdindokar@gmail.com">Email</a> · <a href="../site-readme.html">About this site</a></span>
+    </div>
+  </footer>
+</body>
+</html>

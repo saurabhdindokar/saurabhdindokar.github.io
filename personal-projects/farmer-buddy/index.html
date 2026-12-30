@@ -2,191 +2,102 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Farmer Buddy | Personal Agriculture Platform Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Farmer Buddy legacy modernisation | Saurabh Dindokar</title>
   <meta name="description" content="Farmer Buddy is a personal ASP.NET agriculture platform project connecting farmers with crop knowledge, schemes, insurance, expert guidance, weather and educational content.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="canonical" href="https://saurabhdindokar.github.io/personal-projects/farmer-buddy/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=20261230">
+  <link rel="stylesheet" href="../../assets/css/cosmos.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Farmer Buddy | Personal Agriculture Platform Project">
-  <meta property="og:description" content="A personal agriculture knowledge and community platform built with ASP.NET, C#, SQL Server and IIS.">
+  <meta property="og:site_name" content="Saurabh Dindokar · Platform Engineering">
+  <meta property="og:title" content="Farmer Buddy legacy modernisation | Saurabh Dindokar">
+  <meta property="og:description" content="Farmer Buddy is a personal ASP.NET agriculture platform project connecting farmers with crop knowledge, schemes, insurance, expert guidance, weather and educational content.">
   <meta property="og:url" content="https://saurabhdindokar.github.io/personal-projects/farmer-buddy/">
-  <link rel="stylesheet" href="styles.css">
+  <meta property="og:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Farmer Buddy legacy modernisation | Saurabh Dindokar">
+  <meta name="twitter:description" content="Farmer Buddy is a personal ASP.NET agriculture platform project connecting farmers with crop knowledge, schemes, insurance, expert guidance, weather and educational content.">
+  <meta name="twitter:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Farmer Buddy legacy modernisation", "url": "https://saurabhdindokar.github.io/personal-projects/farmer-buddy/", "author": {"@type": "Person", "name": "Saurabh Dindokar", "url": "https://saurabhdindokar.github.io/"}}</script>
+  <script defer src="../../assets/js/site.js?v=20261230"></script>
+  <script type="module" src="../../assets/3d/cosmos.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to project</a>
-
-  <header class="topbar">
-    <a class="brand" href="../../index.html"><span class="brand-mark">SD</span><span>Saurabh Dindokar</span></a>
-    <nav aria-label="Project navigation">
-      <a href="#overview">Overview</a>
-      <a href="#features">Features</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#work">My Work</a>
-      <a class="nav-cta" href="../../index.html#projects">Portfolio</a>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">SD</span><span>Saurabh Dindokar</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav aria-label="Main"><ul class="nav-links" id="navLinks"><li><a href="../../index.html">Home</a></li><li><a href="../../platform-work/index.html">KSB Tech work</a></li><li><a href="../../index.html#projects">Projects</a></li><li><a href="../../golden-path/index.html">Golden path</a></li><li><a href="../../sre/index.html">SRE</a></li><li><a href="../../aiops/index.html">AIOps</a></li><li><a href="../../decisions/index.html">Decisions</a></li></ul></nav>
+    </div>
   </header>
-
   <main id="main">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Personal Product Engineering</p>
-        <h1>Farmer <span>Buddy</span></h1>
-        <p class="hero-tagline">Agriculture knowledge, support and community—brought together in one practical web platform.</p>
-        <p class="hero-summary">A full-stack personal project designed to help farmers discover useful crop information, government schemes, insurance options, educational content and expert guidance through a single role-based portal.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#features">Explore the Product</a>
-          <a class="button secondary" href="#overview">View Case Study</a>
-        </div>
-        <div class="tech-row" aria-label="Core technology">
-          <span>ASP.NET Web Forms</span><span>C#</span><span>SQL Server</span><span>IIS</span><span>Bootstrap</span>
-        </div>
-      </div>
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="../../index.html">Home</a> / Farmer Buddy</p><div class="chip-row"><span class="chip chip-lab">Self-built lab</span></div><h1>Farmer Buddy: legacy modernisation</h1><p class="lead">Farmer Buddy is a personal ASP.NET agriculture platform project connecting farmers with crop knowledge, schemes, insurance, expert guidance, weather and educational content.</p><ul class="tags"><li>ASP.NET</li><li>C#</li><li>SQL Server</li><li>IIS</li><li>Security</li><li>draw.io</li></ul><ul class="page-nav" aria-label="On this page"><li><a href="#problem">Problem</a></li><li><a href="#context">Context and limits</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#improve">What I would improve</a></li><li><a href="#evidence">Evidence</a></li></ul></div></section><section class="doc-section" id="problem" aria-labelledby="problem-h"><div class="wrap"><div class="read"><h2 id="problem-h">Problem</h2><p>Farmers often need information from many disconnected sources. Farmer Buddy brings the most useful categories into one clear experience and gives administrators a structured way to maintain that content.</p>
+      
+        01<h3>The challenge</h3><p>Crop information, schemes, insurance guidance, weather and educational resources are frequently spread across different channels, making them harder to discover and maintain.</p>
+        02<h3>The product idea</h3><p>Create one agriculture portal where users can learn, search, ask questions and manage their profile while authorized administrators keep the information current.</p>
+        03<h3>The engineering goal</h3><p>Turn a working legacy application into a well-understood, secure and maintainable personal product with a clear path toward a modern architecture.</p>
 
-      <div class="product-window" aria-label="Farmer Buddy product preview">
-        <div class="window-bar"><i></i><i></i><i></i><span>farmerbuddy.local</span></div>
-        <div class="app-shell">
-          <aside class="app-nav">
-            <div class="leaf">🌱</div>
-            <b>Farmer Buddy</b>
-            <span class="active">Dashboard</span><span>Crops</span><span>Schemes</span><span>Ask Expert</span><span>Videos</span>
-          </aside>
-          <div class="app-main">
-            <div class="app-head"><div><small>Good morning</small><strong>Your farming dashboard</strong></div><div class="avatar">FB</div></div>
-            <div class="weather"><div><small>Today</small><b>28°C</b><span>Clear conditions</span></div><div class="sun">☀</div></div>
-            <div class="quick-grid"><div><i>🌾</i><b>Crop Library</b><span>Seasonal guidance</span></div><div><i>🏛</i><b>Schemes</b><span>Support programs</span></div><div><i>💬</i><b>Expert Advice</b><span>Ask a question</span></div><div><i>▶</i><b>Learning</b><span>Videos & articles</span></div></div>
-            <div class="tip"><span>Today’s farming tip</span><b>Check soil moisture before scheduling irrigation.</b></div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="stats" aria-label="Project summary">
-      <div><b>3</b><span>User experiences</span><small>Visitor, farmer and administrator</small></div>
-      <div><b>10+</b><span>Product modules</span><small>Knowledge, support and management</small></div>
-      <div><b>Full stack</b><span>Web application</span><small>Interface, server logic and database</small></div>
-      <div><b>Modernized</b><span>Engineering foundation</span><small>Security, documentation and repeatable build</small></div>
-    </section>
+        <p>Product Capabilities</p></div></div></section><section class="doc-section" id="context" aria-labelledby="context-h"><div class="wrap"><div class="read"><h2 id="context-h">Context and limits</h2><details class="acc"><summary>Features designed around farmer needs</summary><div class="acc-body"><p>The portal combines learning, discovery, support and content management in one role-based application.</p>
+      
+        🌾<h3>Crop &amp; product knowledge</h3><p>Browse crop-related products, descriptions and pricing information from a searchable catalogue.</p>
+        📖<h3>Agriculture articles</h3><p>Discover educational articles contributed and maintained through the administration portal.</p>
+        🏛<h3>Government schemes</h3><p>Explore farmer-support programs with concise descriptions and benefit information.</p>
+        🛡<h3>Crop insurance</h3><p>Compare insurance providers, plan information and official reference links.</p>
+        💬<h3>Expert guidance</h3><p>Submit agriculture questions and follow their progress from pending to answered.</p>
+        ☀<h3>Weather information</h3><p>Look up weather conditions to support day-to-day planning and field decisions.</p>
+        ▶<h3>Educational video</h3><p>Watch curated farming and sustainability content inside the learning portal.</p>
+        ⚙<h3>Administration</h3><p>Manage users, content, questions, videos, tips, schemes and insurance records.</p>
 
-    <section class="section" id="overview">
-      <div class="section-heading">
-        <p class="eyebrow">Project Overview</p>
-        <h2>A digital companion for everyday farming decisions</h2>
-        <p>Farmers often need information from many disconnected sources. Farmer Buddy brings the most useful categories into one clear experience and gives administrators a structured way to maintain that content.</p>
-      </div>
-      <div class="problem-grid">
-        <article><span class="number">01</span><h3>The challenge</h3><p>Crop information, schemes, insurance guidance, weather and educational resources are frequently spread across different channels, making them harder to discover and maintain.</p></article>
-        <article><span class="number">02</span><h3>The product idea</h3><p>Create one agriculture portal where users can learn, search, ask questions and manage their profile while authorized administrators keep the information current.</p></article>
-        <article><span class="number">03</span><h3>The engineering goal</h3><p>Turn a working legacy application into a well-understood, secure and maintainable personal product with a clear path toward a modern architecture.</p></article>
-      </div>
-    </section>
 
-    <section class="section feature-section" id="features">
-      <div class="section-heading">
-        <p class="eyebrow">Product Capabilities</p>
-        <h2>Designed around farmer needs</h2>
-        <p>The portal combines learning, discovery, support and content management in one role-based application.</p>
-      </div>
-      <div class="feature-grid">
-        <article><div class="feature-icon">🌾</div><h3>Crop & product knowledge</h3><p>Browse crop-related products, descriptions and pricing information from a searchable catalogue.</p></article>
-        <article><div class="feature-icon">📖</div><h3>Agriculture articles</h3><p>Discover educational articles contributed and maintained through the administration portal.</p></article>
-        <article><div class="feature-icon">🏛</div><h3>Government schemes</h3><p>Explore farmer-support programs with concise descriptions and benefit information.</p></article>
-        <article><div class="feature-icon">🛡</div><h3>Crop insurance</h3><p>Compare insurance providers, plan information and official reference links.</p></article>
-        <article><div class="feature-icon">💬</div><h3>Expert guidance</h3><p>Submit agriculture questions and follow their progress from pending to answered.</p></article>
-        <article><div class="feature-icon">☀</div><h3>Weather information</h3><p>Look up weather conditions to support day-to-day planning and field decisions.</p></article>
-        <article><div class="feature-icon">▶</div><h3>Educational video</h3><p>Watch curated farming and sustainability content inside the learning portal.</p></article>
-        <article><div class="feature-icon">⚙</div><h3>Administration</h3><p>Manage users, content, questions, videos, tips, schemes and insurance records.</p></article>
-      </div>
-    </section>
+        <p>User Experience</p></div></details><details class="acc"><summary>Journeys for each role</summary><div class="acc-body">01<h3>Visitor</h3><ul><li>Understand the platform</li><li>Create an account</li><li>Access sign-in journeys</li></ul>
+        02<h3>Farmer</h3><ul><li>Browse knowledge and resources</li><li>Search schemes and insurance</li><li>Ask experts and manage profile</li></ul>
+        03<h3>Administrator</h3><ul><li>Maintain published content</li><li>Review users and questions</li><li>Monitor platform activity</li></ul>
 
-    <section class="section roles-section">
-      <div class="section-heading">
-        <p class="eyebrow">User Experience</p>
-        <h2>Clear journeys for every role</h2>
-      </div>
-      <div class="role-grid">
-        <article><span>01</span><h3>Visitor</h3><ul><li>Understand the platform</li><li>Create an account</li><li>Access sign-in journeys</li></ul></article>
-        <article class="featured"><span>02</span><h3>Farmer</h3><ul><li>Browse knowledge and resources</li><li>Search schemes and insurance</li><li>Ask experts and manage profile</li></ul></article>
-        <article><span>03</span><h3>Administrator</h3><ul><li>Maintain published content</li><li>Review users and questions</li><li>Monitor platform activity</li></ul></article>
-      </div>
-    </section>
 
-    <section class="section architecture-section" id="architecture">
-      <div class="section-heading">
-        <p class="eyebrow">Solution Architecture</p>
-        <h2>Simple, server-rendered and database-backed</h2>
-        <p>The current solution uses a classic three-layer web architecture. Pages handle the user experience, C# processes application events, and SQL Server stores platform content and user records.</p>
-      </div>
-      <div class="diagram"><pre class="mermaid">
-flowchart LR
-  A["Visitor / Farmer / Admin"] --> B["Responsive Web Interface"]
-  B --> C["ASP.NET Web Forms"]
-  C --> D["C# Application Logic"]
-  D --> E[("SQL Server")]
-  D --> F["Weather Service"]
-  C --> G["Role-based Portal"]
-  G --> H["Knowledge & Learning"]
-  G --> I["Farmer Support"]
-  G --> J["Content Administration"]
-  classDef green fill:#dff6d2,stroke:#2f7d32,color:#14381a;
-  class E,F green;
-      </pre></div>
-      <div class="architecture-notes">
-        <div><b>Presentation</b><span>ASPX pages, responsive styling and reusable master layouts</span></div>
-        <div><b>Application</b><span>C# event handling, validation, sessions and role-aware navigation</span></div>
-        <div><b>Data</b><span>SQL Server schema for users, content, advice, schemes and media</span></div>
-        <div><b>Integration</b><span>Configurable weather and notification service boundaries</span></div>
-      </div>
-    </section>
+        <p>Solution Architecture</p></div></details></div></div></section><section class="doc-section" id="architecture" aria-labelledby="architecture-h"><div class="wrap"><div class="read"><h2 id="architecture-h">Architecture</h2></div><div class="read"><p>The current solution uses a classic three-layer web architecture. Pages handle the user experience, C# processes application events, and SQL Server stores platform content and user records.</p>
 
-    <section class="section work-section" id="work">
-      <div class="section-heading">
-        <p class="eyebrow">My Engineering Work</p>
-        <h2>From legacy application to credible personal product</h2>
-        <p>I approached Farmer Buddy as both a product and an engineering-modernization exercise: understand what already exists, protect useful behavior, establish a safe foundation and improve it in deliberate phases.</p>
-      </div>
-      <div class="work-list">
-        <article><span>01</span><div><h3>System discovery and architecture</h3><p>Mapped the application modules, user roles, page flows, database responsibilities and external-service boundaries into a clear technical model.</p></div></article>
-        <article><span>02</span><div><h3>Maintainable project foundation</h3><p>Prepared a clean personal-project foundation with synthetic data, environment-based configuration and reproducible setup guidance.</p></div></article>
-        <article><span>03</span><div><h3>Authentication and access safeguards</h3><p>Introduced password hashing, database-backed administrator access and centralized protection for role-specific areas.</p></div></article>
-        <article><span>04</span><div><h3>Data and upload improvements</h3><p>Reconstructed a clean relational schema, completed supporting data structures and moved user uploads into a controlled private location.</p></div></article>
-        <article><span>05</span><div><h3>Repeatable local delivery</h3><p>Added scripts for compilation, database initialization and IIS Express startup so the project can be built and demonstrated consistently.</p></div></article>
-        <article><span>06</span><div><h3>Modernization roadmap</h3><p>Defined the path toward a responsive interface, parameterized data access, automated tests, modern identity and a service-oriented ASP.NET Core architecture.</p></div></article>
-      </div>
-    </section>
+        <b>Presentation</b>ASPX pages, responsive styling and reusable master layouts
+        <b>Application</b>C# event handling, validation, sessions and role-aware navigation
+        <b>Data</b>SQL Server schema for users, content, advice, schemes and media
+        <b>Integration</b>Configurable weather and notification service boundaries
 
-    <section class="section outcomes-section">
-      <div class="section-heading">
-        <p class="eyebrow">Verified Outcomes</p>
-        <h2>Evidence, not inflated claims</h2>
-      </div>
-      <div class="outcome-grid">
-        <article><b>Successful</b><h3>Full application compile</h3><p>The complete Web Forms application compiles using the installed .NET Framework toolchain.</p></article>
-        <article><b>Verified</b><h3>Local IIS delivery</h3><p>The public application and project documentation render successfully through IIS Express.</p></article>
-        <article><b>Protected</b><h3>Role-specific routes</h3><p>Unauthenticated user and administrator requests are redirected to the appropriate login experience.</p></article>
-        <article><b>Documented</b><h3>Engineering knowledge base</h3><p>The product architecture, clean data model, setup process and modernization plan are maintained as structured project documentation.</p></article>
-      </div>
-    </section>
 
-    <section class="next-section">
-      <div>
-        <p class="eyebrow">Product Evolution</p>
-        <h2>What comes next</h2>
-        <p>The next releases focus on a redesigned farmer-first interface, complete database journey testing, improved search and content quality, automated testing, accessibility and gradual migration to ASP.NET Core.</p>
-      </div>
-      <div class="next-steps"><span>01 · Farmer-first UI redesign</span><span>02 · Complete database journeys</span><span>03 · Automated test coverage</span><span>04 · ASP.NET Core migration</span></div>
-    </section>
+        <p>My Engineering Work</p></div><figure class="diagram"><a class="zoom" href="../../assets/diagrams/farmer-buddy-architecture.svg" aria-label="Open the full-size diagram: Farmer Buddy architecture: web interface, ASP.NET Web Forms on IIS Express, C# logic, SQL Server and a weather service"><img src="../../assets/diagrams/farmer-buddy-architecture.svg" alt="Farmer Buddy architecture: web interface, ASP.NET Web Forms on IIS Express, C# logic, SQL Server and a weather service" width="988" height="443" loading="lazy" decoding="async"></a><figcaption><span>Architecture diagram. Drawn in draw.io with official AWS and Kubernetes icons.</span><span class="phone-hint">Tap the diagram to open it full size.</span><a href="../../assets/diagrams/farmer-buddy-architecture.drawio" download>Download the editable draw.io file</a></figcaption></figure><div class="read"><h3>Changes I made</h3><p>I approached Farmer Buddy as both a product and an engineering-modernization exercise: understand what already exists, protect useful behavior, establish a safe foundation and improve it in deliberate phases.</p>
+      
+        01<h3>System discovery and architecture</h3><p>Mapped the application modules, user roles, page flows, database responsibilities and external-service boundaries into a clear technical model.</p>
+        02<h3>Maintainable project foundation</h3><p>Prepared a clean personal-project foundation with synthetic data, environment-based configuration and reproducible setup guidance.</p>
+        03<h3>Authentication and access safeguards</h3><p>Introduced password hashing, database-backed administrator access and centralized protection for role-specific areas.</p>
+        04<h3>Data and upload improvements</h3><p>Reconstructed a clean relational schema, completed supporting data structures and moved user uploads into a controlled private location.</p>
+        05<h3>Repeatable local delivery</h3><p>Added scripts for compilation, database initialization and IIS Express startup so the project can be built and demonstrated consistently.</p>
+        06<h3>Modernization roadmap</h3><p>Defined the path toward a responsive interface, parameterized data access, automated tests, modern identity and a service-oriented ASP.NET Core architecture.</p>
 
-    <section class="cta-section">
-      <p class="eyebrow">Explore the project</p>
-      <h2>See how Farmer Buddy is being built and modernized.</h2>
-      <div class="hero-actions centered"><a class="button primary" href="#overview">Review Project Overview</a><a class="button secondary" href="../../index.html#projects">Back to Portfolio</a></div>
-    </section>
+
+        <p>Verified Outcomes</p></div></div></section><section class="doc-section" id="improve" aria-labelledby="improve-h"><div class="wrap"><div class="read"><h2 id="improve-h">What I would improve</h2><p>The next releases focus on a redesigned farmer-first interface, complete database journey testing, improved search and content quality, automated testing, accessibility and gradual migration to ASP.NET Core.</p>
+      01 · Farmer-first UI redesign02 · Complete database journeys03 · Automated test coverage04 · ASP.NET Core migration
+    
+      <p>Explore the project</p></div></div></section><section class="doc-section" id="evidence" aria-labelledby="evidence-h"><div class="wrap"><div class="read"><h2 id="evidence-h">Evidence</h2><b>Successful</b><h3>Full application compile</h3><p>The complete Web Forms application compiles using the installed .NET Framework toolchain.</p>
+        <b>Verified</b><h3>Local IIS delivery</h3><p>The public application and project documentation render successfully through IIS Express.</p>
+        <b>Protected</b><h3>Role-specific routes</h3><p>Unauthenticated user and administrator requests are redirected to the appropriate login experience.</p>
+        <b>Documented</b><h3>Engineering knowledge base</h3><p>The product architecture, clean data model, setup process and modernization plan are maintained as structured project documentation.</p>
+
+
+        <p>Product Evolution</p></div></div></section>
   </main>
-
-  <footer><span>Farmer Buddy · Personal Project</span><span>Designed and engineered by Saurabh Dindokar</span></footer>
-
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({startOnLoad:true,securityLevel:'strict',theme:'base',themeVariables:{fontFamily:'Inter, Segoe UI, sans-serif',primaryColor:'#e7f8de',primaryTextColor:'#17351f',primaryBorderColor:'#4d9b43',lineColor:'#5d8c61',secondaryColor:'#eef7ff',tertiaryColor:'#fff6da'}});
-  </script>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>&copy; 2026 Saurabh Dindokar · Platform Engineer at KSB Tech · Pune, India</span>
+      <span><a href="https://github.com/saurabhdindokar" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/saurabhdindokar/" rel="me">LinkedIn</a> · <a href="mailto:sirdindokar@gmail.com">Email</a> · <a href="../../site-readme.html">About this site</a></span>
+    </div>
+  </footer>
 </body>
 </html>

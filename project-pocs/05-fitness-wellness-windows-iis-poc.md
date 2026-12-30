@@ -17,21 +17,11 @@ Public-safe work sample for Windows Server deployment with IIS, .NET hosting, Wo
 - Deployment steps needed to be repeatable for releases, configuration updates, and rollback.
 - Operational documentation was required for backup, logs, service checks, and post-deployment validation.
 
-## Mermaid Architecture Diagram
+## Architecture Diagram
 
-```mermaid
-flowchart LR
-  Admin[Release Engineer] --> Package[Build Package / Artifact]
-  Package --> Win[Windows Server]
-  Win --> IIS[IIS Website / App Pool]
-  IIS --> DotNet[.NET Application]
-  IIS --> WP[WordPress Component]
-  Scripts[PowerShell Deployment Scripts] --> IIS
-  Win --> Logs[Windows / IIS Logs]
-  Win --> Backup[File and Config Backup]
-  Logs --> Monitor[CloudWatch / Monitoring]
-  Backup --> Restore[Rollback / Restore Point]
-```
+![Windows IIS and AWS Hybrid Deployment architecture diagram](../assets/diagrams/project-05-fitness-wellness-windows-iis.svg)
+
+*Editable source: [project-05-fitness-wellness-windows-iis.drawio](../assets/diagrams/project-05-fitness-wellness-windows-iis.drawio)*
 
 ## My Responsibilities
 

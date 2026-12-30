@@ -1,129 +1,59 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart Building Management Platform - Monitoring, Backup and Cost Optimization | Saurabh Dindokar</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Monitoring, Backup and Cost Optimization | Saurabh Dindokar</title>
   <meta name="description" content="Operational reliability work covering CloudWatch, backup planning, EBS snapshot concepts, log retention, S3 lifecycle, restore validation, Elasticsearch/MongoDB notes, and incident runbooks.">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1120">
   <link rel="canonical" href="https://saurabhdindokar.github.io/project-pocs/03-smart-building-monitoring-backup-poc.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261230">
+  <link rel="stylesheet" href="../assets/css/cosmos.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Smart Building Management Platform - Monitoring, Backup and Cost Optimization | Saurabh Dindokar">
+  <meta property="og:site_name" content="Saurabh Dindokar · Platform Engineering">
+  <meta property="og:title" content="Monitoring, Backup and Cost Optimization | Saurabh Dindokar">
   <meta property="og:description" content="Operational reliability work covering CloudWatch, backup planning, EBS snapshot concepts, log retention, S3 lifecycle, restore validation, Elasticsearch/MongoDB notes, and incident runbooks.">
   <meta property="og:url" content="https://saurabhdindokar.github.io/project-pocs/03-smart-building-monitoring-backup-poc.html">
-  <meta property="og:image" content="https://saurabhdindokar.github.io/assets/social/linkedin-reliability-monitoring.png">
+  <meta property="og:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="627">
-  <meta property="og:site_name" content="Saurabh Dindokar AWS DevOps Portfolio">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Smart Building Management Platform - Monitoring, Backup and Cost Optimization | Saurabh Dindokar">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Monitoring, Backup and Cost Optimization | Saurabh Dindokar">
   <meta name="twitter:description" content="Operational reliability work covering CloudWatch, backup planning, EBS snapshot concepts, log retention, S3 lifecycle, restore validation, Elasticsearch/MongoDB notes, and incident runbooks.">
-  <meta name="twitter:image" content="https://saurabhdindokar.github.io/assets/social/linkedin-reliability-monitoring.png">
-  <link rel="stylesheet" href="../assets/portfolio.css">
-  <script defer src="../assets/site.js"></script>
-  <script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: "base",
-      themeVariables: {
-        primaryColor: "#f8fafc",
-        primaryBorderColor: "#0f766e",
-        primaryTextColor: "#0f172a",
-        secondaryColor: "#e0f2fe",
-        tertiaryColor: "#f0fdfa",
-        lineColor: "#2563eb",
-        fontFamily: "Inter, Segoe UI, Arial"
-      }
-    });
-  </script>
+  <meta name="twitter:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Monitoring, Backup and Cost Optimization", "url": "https://saurabhdindokar.github.io/project-pocs/03-smart-building-monitoring-backup-poc.html", "author": {"@type": "Person", "name": "Saurabh Dindokar", "url": "https://saurabhdindokar.github.io/"}}</script>
+  <script defer src="../assets/js/site.js?v=20261230"></script>
+  <script type="module" src="../assets/3d/cosmos.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  
-  <header class="site-header compact-hero">
+  <header class="site-header">
     <div class="wrap nav-row">
-      <a class="brand" href="../"><span class="brand-mark">SD</span><span>Saurabh Dindokar</span></a>
-      <nav class="nav" aria-label="Project navigation">
-        <a class="nav-link" href="../">Home</a>
-        <a class="nav-link" href="./">All Projects</a>
-        <a class="nav-link" href="../resume/Saurabh_Dindokar_AWS_DevOps_Resume.pdf">Resume</a>
-      </nav>
-    </div>
-    <div class="wrap hero">
-      <p class="eyebrow">Portfolio Project 03</p>
-      <h1>Smart Building Management Platform - Monitoring, Backup and Cost Optimization</h1>
-      <p class="subtitle">Operational reliability work covering CloudWatch, backup planning, EBS snapshot concepts, log retention, S3 lifecycle, restore validation, Elasticsearch/MongoDB notes, and incident runbooks.</p>
-      <div class="meta-grid">
-        <div class="meta"><b>Role</b>AWS DevOps Engineer</div>
-        <div class="meta"><b>Availability</b>Public-safe case study</div>
-        <div class="meta"><b>Focus</b>Reliability, automation, handover</div>
-      </div>
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">SD</span><span>Saurabh Dindokar</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav aria-label="Main"><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../platform-work/index.html">KSB Tech work</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../golden-path/index.html">Golden path</a></li><li><a href="../sre/index.html">SRE</a></li><li><a href="../aiops/index.html">AIOps</a></li><li><a href="../decisions/index.html">Decisions</a></li></ul></nav>
     </div>
   </header>
   <main id="main">
-    <div class="case-layout">
-      <div>
-        <section class="section feature reveal" id="overview">
-          <div class="section-heading"><p class="eyebrow">Overview</p><h2>Monitoring, Backup and Cost Optimization</h2></div>
-          <p>Operational reliability work covering CloudWatch, backup planning, EBS snapshot concepts, log retention, S3 lifecycle, restore validation, Elasticsearch/MongoDB notes, and incident runbooks.</p>
-          <p class="note">Public-safe portfolio project. Real client names, internal project names, credentials, private URLs, IP addresses, account IDs, and organization-owned source code are intentionally excluded.</p>
-          <div class="tags"><span class="tag">AWS CloudWatch</span><span class="tag">Amazon S3</span><span class="tag">EBS Snapshots</span><span class="tag">Jenkins</span><span class="tag">Kubernetes PV</span><span class="tag">Elasticsearch</span><span class="tag">MongoDB</span><span class="tag">Linux</span><span class="tag">Shell Scripting</span></div>
-        </section>
-        <section class="section reveal" id="business-problem"><h2>Business Problem</h2><p>Monitoring, backup, recovery, and cost controls needed clearer ownership and repeatable runbooks. Operational teams required better visibility into logs, alarms, restore steps, and recurring support activities.</p></section>
-        <section class="section reveal" id="architecture"><h2>Architecture</h2><div class="diagram-shell"><pre class="mermaid">flowchart TB
-  Apps[Application Workloads] --&gt; Logs[CloudWatch Logs]
-  Apps --&gt; Metrics[CloudWatch Metrics]
-  Logs --&gt; Retention[Retention Policy]
-  Metrics --&gt; Alarms[Alarms and Notifications]
-  Jenkins[Jenkins Server] --&gt; EBS[EBS Snapshot Plan]
-  PV[Kubernetes Persistent Volumes] --&gt; PVBackup[PV Backup Notes]
-  ES[Elasticsearch] --&gt; ESBackup[Snapshot or Export Notes]
-  Mongo[MongoDB] --&gt; MongoBackup[Backup and Restore Runbook]
-  Retention --&gt; Cost[Cost Review]
-  Alarms --&gt; Incidents[Incident Runbooks]
-  S3[S3 Lifecycle] --&gt; Cost
-  Restore[Restore Validation] --&gt; Incidents</pre></div></section>
-        <section class="section reveal" id="responsibilities"><h2>My Responsibilities</h2><ul><li>Documented CloudWatch log review, metrics, alarms, and notification practices.</li><li>Prepared backup and restore notes for Jenkins, persistent volumes, Elasticsearch, and MongoDB concepts.</li><li>Defined retention and lifecycle guidance to reduce avoidable storage and log cost.</li><li>Created support runbooks for recurring investigation and recovery scenarios.</li></ul></section>
-        <section class="section reveal" id="implementation"><h2>Implementation</h2><ul><li>Mapped critical services to observable logs and metrics.</li><li>Defined backup checkpoints and restore validation steps.</li><li>Added retention guidance for logs and object storage.</li><li>Documented escalation and handover flow for support teams.</li></ul></section>
-        <section class="section reveal" id="challenges"><h2>Challenges</h2><ul><li>Different services had different backup and restore expectations.</li><li>Log growth needed cost-aware retention without losing useful support data.</li><li>Operational steps needed to be usable during production pressure.</li></ul></section>
-        <section class="section reveal" id="solution"><h2>Solution</h2><p>The solution combined automation, clear infrastructure boundaries, operational validation, and documentation-first handover. The design focuses on traceable releases, least-privilege access, predictable runtime behavior, and observable production systems.</p></section>
-        <section class="section reveal" id="code"><h2>Code Snippet</h2><p>Representative public-safe snippet showing the type of implementation pattern used.</p><pre class="code-block"><code>#!/usr/bin/env bash
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="../index.html">Home</a> / <a href="../project-pocs/index.html">Professional work</a> / Monitoring, Backup and Cost Optimization</p><div class="chip-row"><span class="chip chip-pro">Professional work</span></div><h1>Monitoring, Backup and Cost Optimization</h1><p class="lead">Smart Building Management Platform. Operational reliability work covering CloudWatch, backup planning, EBS snapshot concepts, log retention, S3 lifecycle, restore validation, Elasticsearch/MongoDB notes, and incident runbooks.</p><ul class="meta-row"><li><b>Role</b>AWS DevOps Engineer</li><li><b>Focus</b>Reliability, automation, handover</li></ul><div class="downloads"><a class="btn btn-ghost" href="downloads/03-smart-building-monitoring-backup-poc.pdf">PDF</a><a class="btn btn-ghost" href="downloads/03-smart-building-monitoring-backup-poc.docx">Word</a></div><ul class="page-nav" aria-label="On this page"><li><a href="#problem">Problem</a></li><li><a href="#context">Context and limits</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#decisions">Decisions and trade-offs</a></li><li><a href="#security">Security</a></li><li><a href="#reliability">Reliability</a></li><li><a href="#evidence">Evidence</a></li></ul></div></section><section class="doc-section" id="problem" aria-labelledby="problem-h"><div class="wrap"><div class="read"><h2 id="problem-h">Problem</h2><p>Monitoring, backup, recovery, and cost controls needed clearer ownership and repeatable runbooks. Operational teams required better visibility into logs, alarms, restore steps, and recurring support activities.</p></div></div></section><section class="doc-section" id="context" aria-labelledby="context-h"><div class="wrap"><div class="read"><h2 id="context-h">Context and limits</h2><p>Operational reliability work covering CloudWatch, backup planning, EBS snapshot concepts, log retention, S3 lifecycle, restore validation, Elasticsearch/MongoDB notes, and incident runbooks.</p>
+          <p>Public-safe portfolio project. Real client names, internal project names, credentials, private URLs, IP addresses, account IDs, and organization-owned source code are intentionally excluded.</p><h3>My role</h3><ul><li>Documented CloudWatch log review, metrics, alarms, and notification practices.</li><li>Prepared backup and restore notes for Jenkins, persistent volumes, Elasticsearch, and MongoDB concepts.</li><li>Defined retention and lifecycle guidance to reduce avoidable storage and log cost.</li><li>Created support runbooks for recurring investigation and recovery scenarios.</li></ul><ul class="tags" aria-label="Technologies"><li>AWS CloudWatch</li><li>Amazon S3</li><li>EBS Snapshots</li><li>Jenkins</li><li>Kubernetes PV</li><li>Elasticsearch</li><li>MongoDB</li><li>Linux</li><li>Shell Scripting</li></ul></div></div></section><section class="doc-section" id="architecture" aria-labelledby="architecture-h"><div class="wrap"><div class="read"><h2 id="architecture-h">Architecture</h2></div><figure class="diagram"><a class="zoom" href="../assets/diagrams/project-03-smart-building-monitoring-backup.svg" aria-label="Open the full-size diagram: Monitoring and backup: application workloads send logs and metrics to CloudWatch with retention, alarms, notifications, cost review and incident runbooks. Backup and restore covers S3 lifecycle, the Jenkins server with EBS snapshots, Kubernetes persistent volumes, Elasticsearch and MongoDB, with a restore runbook and restore validation."><img src="../assets/diagrams/project-03-smart-building-monitoring-backup.svg" alt="Monitoring and backup: application workloads send logs and metrics to CloudWatch with retention, alarms, notifications, cost review and incident runbooks. Backup and restore covers S3 lifecycle, the Jenkins server with EBS snapshots, Kubernetes persistent volumes, Elasticsearch and MongoDB, with a restore runbook and restore validation." width="1143" height="648" loading="lazy" decoding="async"></a><figcaption><span>Architecture diagram. Drawn in draw.io with official AWS and Kubernetes icons.</span><span class="phone-hint">Tap the diagram to open it full size.</span><a href="../assets/diagrams/project-03-smart-building-monitoring-backup.drawio" download>Download the editable draw.io file</a></figcaption></figure><div class="read"><h3>What was implemented</h3><ul><li>Mapped critical services to observable logs and metrics.</li><li>Defined backup checkpoints and restore validation steps.</li><li>Added retention guidance for logs and object storage.</li><li>Documented escalation and handover flow for support teams.</li></ul><h3>Delivery steps</h3><ol><li><p>Monitoring review</p></li><li><p>Backup inventory</p></li><li><p>Retention planning</p></li><li><p>Restore validation</p></li><li><p>Runbook handover</p></li></ol><h3>Representative snippet</h3><pre><code>#!/usr/bin/env bash
 set -euo pipefail
-backup_dir="/backup/$(date +%Y%m%d-%H%M%S)"
-mkdir -p "$backup_dir"
-echo "Collecting service health, logs, and backup evidence into $backup_dir"
-kubectl get pods -A &gt; "$backup_dir/pods.txt"
-kubectl get events -A --sort-by=.lastTimestamp &gt; "$backup_dir/events.txt"</code></pre></section>
-        <section class="section reveal" id="deployment-flow"><h2>Deployment Flow</h2><ol class="timeline-list"><li><span>1</span><p>Monitoring review</p></li><li><span>2</span><p>Backup inventory</p></li><li><span>3</span><p>Retention planning</p></li><li><span>4</span><p>Restore validation</p></li><li><span>5</span><p>Runbook handover</p></li></ol></section>
-        <section class="section reveal" id="validation"><h2>Validation</h2><ul><li>Verified deployment health before routing user traffic.</li><li>Reviewed logs, metrics, events, and runtime configuration.</li><li>Documented rollback and post-deployment checks for support teams.</li></ul></section>
-        <section class="section reveal" id="monitoring-security"><h2>Monitoring and Security</h2><ul><li>Monitoring focused on logs, runtime status, health checks, alarms, and deployment evidence.</li><li>Security guidance covered IAM roles, security groups, secrets handling, and private network boundaries where applicable.</li><li>Operational notes included backup, restore, rollback, and incident response expectations.</li></ul></section>
-        <section class="section reveal" id="outcome"><h2>Outcome and Impact</h2><ul><li>Improved recovery confidence through restore validation documentation.</li><li>Improved support speed through structured CloudWatch and runbook guidance.</li><li>Reduced operational ambiguity around backup ownership and retention.</li></ul></section>
-        <section class="section reveal" id="lessons"><h2>Lessons Learned</h2><ul><li>Reliable DevOps delivery depends on validation, not only deployment automation.</li><li>Runbooks and handover notes reduce operational risk during production support.</li><li>Health checks, logs, access boundaries, and rollback steps should be designed before go-live.</li></ul></section>
-        <section class="section reveal" id="incident-experience"><h2>Related Incident Experience</h2><ul><li>Kubernetes deployment issue</li><li>Storage lifecycle recovery</li><li>Service startup failure</li><li>Pipeline rollback</li></ul></section>
-        <section class="section reveal" id="screenshots"><h2>Pipeline Screenshots Placeholder</h2><div class="placeholder-grid"><div>Jenkins pipeline evidence placeholder</div><div>CloudWatch dashboard placeholder</div><div>Deployment validation placeholder</div></div></section>
-      </div>
-      <aside class="toc" aria-label="Table of contents">
-        <h2>On This Page</h2>
-        <a href="#overview">Overview</a>
-        <a href="#business-problem">Business Problem</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#responsibilities">Responsibilities</a>
-        <a href="#implementation">Implementation</a>
-        <a href="#challenges">Challenges</a>
-        <a href="#code">Code Snippet</a>
-        <a href="#deployment-flow">Timeline</a>
-        <a href="#outcome">Outcome</a>
-        <div class="toc-actions">
-          <a class="button primary" href="downloads/03-smart-building-monitoring-backup-poc.pdf">PDF</a>
-          <a class="button ghost" href="downloads/03-smart-building-monitoring-backup-poc.docx">Word</a>
-        </div>
-      </aside>
-    </div>
+backup_dir=&quot;/backup/$(date +%Y%m%d-%H%M%S)&quot;
+mkdir -p &quot;$backup_dir&quot;
+echo &quot;Collecting service health, logs, and backup evidence into $backup_dir&quot;
+kubectl get pods -A &gt; &quot;$backup_dir/pods.txt&quot;
+kubectl get events -A --sort-by=.lastTimestamp &gt; &quot;$backup_dir/events.txt&quot;</code></pre></div></div></section><section class="doc-section" id="decisions" aria-labelledby="decisions-h"><div class="wrap"><div class="read"><h2 id="decisions-h">Decisions and trade-offs</h2><h3>Challenges</h3><ul><li>Different services had different backup and restore expectations.</li><li>Log growth needed cost-aware retention without losing useful support data.</li><li>Operational steps needed to be usable during production pressure.</li></ul><h3>Approach</h3><p>The solution combined automation, clear infrastructure boundaries, operational validation, and documentation-first handover. The design focuses on traceable releases, least-privilege access, predictable runtime behavior, and observable production systems.</p></div></div></section><section class="doc-section" id="security" aria-labelledby="security-h"><div class="wrap"><div class="read"><h2 id="security-h">Security</h2><ul><li>Security guidance covered IAM roles, security groups, secrets handling, and private network boundaries where applicable.</li></ul></div></div></section><section class="doc-section" id="reliability" aria-labelledby="reliability-h"><div class="wrap"><div class="read"><h2 id="reliability-h">Reliability</h2><ul><li>Monitoring focused on logs, runtime status, health checks, alarms, and deployment evidence.</li><li>Operational notes included backup, restore, rollback, and incident response expectations.</li></ul><h3>Related incident experience</h3><ul><li>Kubernetes deployment issue</li><li>Storage lifecycle recovery</li><li>Service startup failure</li><li>Pipeline rollback</li></ul></div></div></section><section class="doc-section" id="evidence" aria-labelledby="evidence-h"><div class="wrap"><div class="read"><h2 id="evidence-h">Evidence</h2><h3>Validation</h3><ul><li>Verified deployment health before routing user traffic.</li><li>Reviewed logs, metrics, events, and runtime configuration.</li><li>Documented rollback and post-deployment checks for support teams.</li></ul><h3>Outcome</h3><ul><li>Improved recovery confidence through restore validation documentation.</li><li>Improved support speed through structured CloudWatch and runbook guidance.</li><li>Reduced operational ambiguity around backup ownership and retention.</li></ul><h3>Lessons learned</h3><ul><li>Reliable DevOps delivery depends on validation, not only deployment automation.</li><li>Runbooks and handover notes reduce operational risk during production support.</li><li>Health checks, logs, access boundaries, and rollback steps should be designed before go-live.</li></ul></div></div></section>
   </main>
-
-  
-<script src="../assets/3d/embed-3d.js"></script>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>&copy; 2026 Saurabh Dindokar · Platform Engineer at KSB Tech · Pune, India</span>
+      <span><a href="https://github.com/saurabhdindokar" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/saurabhdindokar/" rel="me">LinkedIn</a> · <a href="mailto:sirdindokar@gmail.com">Email</a> · <a href="../site-readme.html">About this site</a></span>
+    </div>
+  </footer>
 </body>
 </html>

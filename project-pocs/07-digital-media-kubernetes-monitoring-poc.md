@@ -17,23 +17,11 @@ Public-safe work sample for Kubernetes operations, Jenkins master-agent build pa
 - CI/CD worker execution needed a scalable master-agent style pattern.
 - Backup and Terraform state practices needed documentation to support safe operations.
 
-## Mermaid Architecture Diagram
+## Architecture Diagram
 
-```mermaid
-flowchart LR
-  Dev[Developer Commit] --> JenkinsMaster[Jenkins Master]
-  JenkinsMaster --> Agent[Jenkins Build Agent]
-  Agent --> Build[Build and Test]
-  Build --> Image[Container Image]
-  Image --> Registry[Registry]
-  Registry --> K8s[Kubernetes Cluster]
-  K8s --> Prom[Prometheus Metrics]
-  Prom --> Grafana[Grafana Dashboards]
-  K8s --> Logs[Application Logs]
-  State[Terraform Remote State] --> S3[S3 Backend with Versioning]
-  Backup[Backup Jobs] --> S3
-  Grafana --> Support[Release and Incident Support]
-```
+![Kubernetes Monitoring and Release Support architecture diagram](../assets/diagrams/project-07-digital-media-kubernetes-monitoring.svg)
+
+*Editable source: [project-07-digital-media-kubernetes-monitoring.drawio](../assets/diagrams/project-07-digital-media-kubernetes-monitoring.drawio)*
 
 ## My Responsibilities
 

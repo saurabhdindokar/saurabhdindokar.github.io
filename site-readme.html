@@ -1,45 +1,58 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>README</title>
-  <script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-    mermaid.initialize({ startOnLoad: true, theme: "base" });
-  </script>
-  <style>
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #111827; background: #f4f6f8; line-height: 1.55; }
-    main { max-width: 1080px; margin: 0 auto; padding: 28px; background: #fff; min-height: 100vh; }
-    h1 { color: #102a43; border-bottom: 3px solid #0f766e; padding-bottom: 8px; }
-    h2 { color: #1f4e79; margin-top: 28px; }
-    h3 { color: #17324d; margin-top: 22px; }
-    p, li { font-size: 14.5px; }
-    code { background: #eef2f7; padding: 2px 5px; border-radius: 4px; font-family: Consolas, "Courier New", monospace; }
-    pre { background: #0f172a; color: #e5e7eb; border-radius: 8px; padding: 14px; overflow-x: auto; }
-    pre code { background: transparent; color: inherit; padding: 0; }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
-    th, td { border: 1px solid #d7dee8; padding: 9px; text-align: left; vertical-align: top; }
-    th { background: #eef5fb; }
-    .diagram { overflow-x: auto; border: 1px solid #d7dee8; border-radius: 8px; padding: 14px; background: #fff; margin: 12px 0; }
-    .mermaid { min-width: 760px; }
-  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>About this site | Saurabh Dindokar</title>
+  <meta name="description" content="How this portfolio is built and what it contains.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="canonical" href="https://saurabhdindokar.github.io/site-readme.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261230">
+  <link rel="stylesheet" href="assets/css/cosmos.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saurabh Dindokar · Platform Engineering">
+  <meta property="og:title" content="About this site | Saurabh Dindokar">
+  <meta property="og:description" content="How this portfolio is built and what it contains.">
+  <meta property="og:url" content="https://saurabhdindokar.github.io/site-readme.html">
+  <meta property="og:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About this site | Saurabh Dindokar">
+  <meta name="twitter:description" content="How this portfolio is built and what it contains.">
+  <meta name="twitter:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "About this site", "url": "https://saurabhdindokar.github.io/site-readme.html", "author": {"@type": "Person", "name": "Saurabh Dindokar", "url": "https://saurabhdindokar.github.io/"}}</script>
+  <script defer src="assets/js/site.js?v=20261230"></script>
+  <script type="module" src="assets/3d/cosmos.js"></script>
 </head>
 <body>
-  <main>
-<h1>Saurabh Dindokar - DevOps Portfolio Site</h1>
-<p>This repository hosts my public-safe GitHub Pages portfolio.</p>
-<p>It contains:</p>
-<ul>
-<li>Portfolio homepage</li>
-<li>Public-safe case-study summaries</li>
-<li>Mermaid architecture diagrams</li>
-<li>DevOps POC roadmap</li>
-<li>Resume and profile links</li>
-<h2>Live URL</h2>
-<p>Portfolio site: https://saurabhdindokar.github.io/</p>
-<p>No client names, internal code, private diagrams, production URLs, credentials, or organization-owned source code are included.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">SD</span><span>Saurabh Dindokar</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav aria-label="Main"><ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="platform-work/index.html">KSB Tech work</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="golden-path/index.html">Golden path</a></li><li><a href="sre/index.html">SRE</a></li><li><a href="aiops/index.html">AIOps</a></li><li><a href="decisions/index.html">Decisions</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a> / About this site</p><h1>About this site</h1><p class="lead">How this portfolio is built and what it contains.</p></div></section><section class="section"><div class="wrap read">
+      <h2>What is here</h2><ul><li>Home page with my KSB Tech work, five views, projects and contact</li><li>Professional case studies and self-built labs</li>
+      <li>Reference designs: golden path, SRE practice, AI-assisted operations, decision records</li><li>draw.io architecture diagrams (SVG plus editable .drawio files)</li></ul>
+      <h2>How it is built</h2><p>Plain HTML and CSS generated by a small Python script, a self-hosted Three.js hero, self-hosted Inter and Manrope fonts, and no third-party scripts or trackers. A strict Content-Security-Policy is set in every page.</p>
+      <h2>Public-safe by design</h2><p>No client names, internal project names, private repositories, credentials, private URLs, account IDs or organisation-owned source code are included.</p>
+      <h2>Licences</h2><ul><li>Three.js: MIT (assets/vendor/three/LICENSE)</li><li>Inter and Manrope: SIL Open Font License 1.1 (assets/fonts)</li><li>Brand logos: Simple Icons (CC0); AWS and Kubernetes icons from the draw.io stencil libraries</li></ul>
+    </div></section>
   </main>
-<script src="assets/3d/embed-3d.js"></script>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>&copy; 2026 Saurabh Dindokar · Platform Engineer at KSB Tech · Pune, India</span>
+      <span><a href="https://github.com/saurabhdindokar" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/saurabhdindokar/" rel="me">LinkedIn</a> · <a href="mailto:sirdindokar@gmail.com">Email</a> · <a href="site-readme.html">About this site</a></span>
+    </div>
+  </footer>
 </body>
 </html>

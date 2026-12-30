@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Architecture decision records | Saurabh Dindokar</title>
+  <meta name="description" content="Three short decision records, taken only from decisions already described on my lab pages.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="canonical" href="https://saurabhdindokar.github.io/decisions/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261230">
+  <link rel="stylesheet" href="../assets/css/cosmos.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saurabh Dindokar · Platform Engineering">
+  <meta property="og:title" content="Architecture decision records | Saurabh Dindokar">
+  <meta property="og:description" content="Three short decision records, taken only from decisions already described on my lab pages.">
+  <meta property="og:url" content="https://saurabhdindokar.github.io/decisions/">
+  <meta property="og:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Architecture decision records | Saurabh Dindokar">
+  <meta name="twitter:description" content="Three short decision records, taken only from decisions already described on my lab pages.">
+  <meta name="twitter:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Architecture decision records", "url": "https://saurabhdindokar.github.io/decisions/", "author": {"@type": "Person", "name": "Saurabh Dindokar", "url": "https://saurabhdindokar.github.io/"}}</script>
+  <script defer src="../assets/js/site.js?v=20261230"></script>
+  <script type="module" src="../assets/3d/cosmos.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">SD</span><span>Saurabh Dindokar</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav aria-label="Main"><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../platform-work/index.html">KSB Tech work</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../golden-path/index.html">Golden path</a></li><li><a href="../sre/index.html">SRE</a></li><li><a href="../aiops/index.html">AIOps</a></li><li><a href="../decisions/index.html" aria-current="page">Decisions</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="../index.html">Home</a> / Architecture decision records</p><div class="chip-row"><span class="chip chip-lab">Self-built lab</span></div><h1>Architecture decision records</h1><p class="lead">Three short decision records, taken only from decisions already described on my lab pages.</p></div></section><section class="doc-section" id="adr-001"><div class="wrap read"><h2>ADR-001: Administer instances with Systems Manager, not SSH</h2><dl class="kv"><dt>Status</dt><dd>Accepted (self-built lab)</dd><dt>Context</dt><dd>Private instances in the VPC and three-tier labs still need administration.</dd><dt>Decision</dt><dd>Instances use Systems Manager instead of SSH ingress. Systems Manager endpoints support administration without opening SSH ingress.</dd><dt>Consequences</dt><dd><ul><li>No inbound SSH port in the security groups.</li><li>Private subnets need Systems Manager interface endpoints or another approved path.</li><li>Interface endpoints can add hourly and data-processing charges.</li></ul></dd><dt>Source</dt><dd><a href="../independent-projects/01-secure-multi-az-vpc.html">Secure Multi-AZ VPC Foundation</a>, <a href="../independent-projects/02-three-tier-aws-platform.html">Three-Tier AWS Platform</a></dd></dl></div></section><section class="doc-section" id="adr-002"><div class="wrap read"><h2>ADR-002: NAT Gateway mode defaults to none</h2><dl class="kv"><dt>Status</dt><dd>Accepted (self-built lab)</dd><dt>Context</dt><dd>Validating the network module should not create accidental hourly and data-processing charges.</dd><dt>Decision</dt><dd>NAT mode defaults to none. Production can use one NAT Gateway per Availability Zone to remove a single-AZ egress dependency.</dd><dt>Consequences</dt><dd><ul><li>The development example has no NAT Gateway, so private subnets have no outbound internet by default.</li><li>Higher availability in production is an explicit, visible choice with a known cost.</li><li>Data subnets receive no default internet route in any mode.</li></ul></dd><dt>Source</dt><dd><a href="../independent-projects/01-secure-multi-az-vpc.html">Secure Multi-AZ VPC Foundation</a></dd></dl></div></section><section class="doc-section" id="adr-003"><div class="wrap read"><h2>ADR-003: Buffer events with SQS and keep failures in a dead-letter queue</h2><dl class="kv"><dt>Status</dt><dd>Accepted (self-built lab)</dd><dt>Context</dt><dd>Events can arrive faster than they can be processed, and failed messages must not disappear.</dd><dt>Decision</dt><dd>SQS decouples event arrival rate from processing capacity. Reserved concurrency protects downstream systems. The DLQ retains failed messages for investigation rather than silently discarding them.</dd><dt>Consequences</dt><dd><ul><li>Production business logic must be idempotent.</li><li>A dead-letter queue needs an alarm and an owner.</li><li>The handler logs metadata only.</li></ul></dd><dt>Source</dt><dd><a href="../independent-projects/05-serverless-event-platform.html">Reliable Serverless Event Platform</a></dd></dl></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>&copy; 2026 Saurabh Dindokar · Platform Engineer at KSB Tech · Pune, India</span>
+      <span><a href="https://github.com/saurabhdindokar" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/saurabhdindokar/" rel="me">LinkedIn</a> · <a href="mailto:sirdindokar@gmail.com">Email</a> · <a href="../site-readme.html">About this site</a></span>
+    </div>
+  </footer>
+</body>
+</html>

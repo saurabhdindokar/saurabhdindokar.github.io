@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Platform golden path | Saurabh Dindokar</title>
+  <meta name="description" content="A reference design for going from Git to production with reusable CI, a quality gate, GitOps, health probes, tested backups and observability.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="canonical" href="https://saurabhdindokar.github.io/golden-path/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261230">
+  <link rel="stylesheet" href="../assets/css/cosmos.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saurabh Dindokar · Platform Engineering">
+  <meta property="og:title" content="Platform golden path | Saurabh Dindokar">
+  <meta property="og:description" content="A reference design for going from Git to production with reusable CI, a quality gate, GitOps, health probes, tested backups and observability.">
+  <meta property="og:url" content="https://saurabhdindokar.github.io/golden-path/">
+  <meta property="og:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Platform golden path | Saurabh Dindokar">
+  <meta name="twitter:description" content="A reference design for going from Git to production with reusable CI, a quality gate, GitOps, health probes, tested backups and observability.">
+  <meta name="twitter:image" content="https://saurabhdindokar.github.io/assets/social/portfolio-2026.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Platform golden path", "url": "https://saurabhdindokar.github.io/golden-path/", "author": {"@type": "Person", "name": "Saurabh Dindokar", "url": "https://saurabhdindokar.github.io/"}}</script>
+  <script defer src="../assets/js/site.js?v=20261230"></script>
+  <script type="module" src="../assets/3d/cosmos.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">SD</span><span>Saurabh Dindokar</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav aria-label="Main"><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../platform-work/index.html">KSB Tech work</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../golden-path/index.html" aria-current="page">Golden path</a></li><li><a href="../sre/index.html">SRE</a></li><li><a href="../aiops/index.html">AIOps</a></li><li><a href="../decisions/index.html">Decisions</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="../index.html">Home</a> / Platform golden path</p><div class="chip-row"><span class="chip chip-ref">Reference design (not deployed)</span></div><h1>Platform golden path</h1><p class="lead">A reference design for going from Git to production with reusable CI, a quality gate, GitOps, health probes, tested backups and observability.</p></div></section>
+    <section class="doc-section" id="path"><div class="wrap"><div class="read"><h2>Git to production on one paved path</h2>
+      <p class="note">Reference design. It combines parts I have built or supported with parts that are design only; the table shows which is which.</p></div>
+      <figure class="diagram"><a class="zoom" href="../assets/diagrams/platform-golden-path.svg" aria-label="Open the full-size diagram: Golden path: commit, merge request, reusable CI, quality gate, versioned image, GitOps sync to Kubernetes, with probes, tested backups and observability"><img src="../assets/diagrams/platform-golden-path.svg" alt="Golden path: commit, merge request, reusable CI, quality gate, versioned image, GitOps sync to Kubernetes, with probes, tested backups and observability" width="1186" height="403" loading="lazy" decoding="async"></a><figcaption><span>Reference design. Drawn in draw.io with official AWS and Kubernetes icons.</span><span class="phone-hint">Tap the diagram to open it full size.</span><a href="../assets/diagrams/platform-golden-path.drawio" download>Download the editable draw.io file</a></figcaption></figure></div></section>
+    <section class="doc-section" id="steps"><div class="wrap read"><h2>Steps and where I have done them</h2>
+      <div class="table-wrap"><table><thead><tr><th>Step</th><th>What it gives teams</th><th>My evidence</th></tr></thead><tbody><tr><td>Git and merge request</td><td>Every change starts as a merge request.</td><td>Reference design</td></tr><tr><td>Reusable CI components</td><td>Teams include shared, tested pipeline parts instead of copying YAML.</td><td>Reference design</td></tr><tr><td>Quality gate</td><td>One linter per language; judges only new code; starts as advice.</td><td><a href="../platform-work/index.html#quality-gate">Built at KSB Tech (completed)</a></td></tr><tr><td>Central dependency updates</td><td>A nightly service opens update merge requests that pass the same checks.</td><td><a href="../platform-work/index.html#dependency-automation">Built at KSB Tech (rollout in progress)</a></td></tr><tr><td>GitOps delivery</td><td>Argo CD syncs what is in Git; rollback means reverting a commit.</td><td><a href="../platform-work/index.html#gitops">Supporting at KSB Tech (in progress)</a></td></tr><tr><td>Health probes</td><td>Liveness and readiness probes let Kubernetes restart and route safely.</td><td><a href="../platform-work/index.html#k8s-health">Supporting at KSB Tech (in progress)</a></td></tr><tr><td>Tested backups</td><td>Restores are practised and documented, not assumed.</td><td><a href="../platform-work/index.html#restore">Done at KSB Tech (completed)</a></td></tr><tr><td>Observability</td><td>Metrics, logs and alerts with a simple health overview per service.</td><td><a href="../platform-work/index.html#observability">Designing at KSB Tech (in progress)</a></td></tr></tbody></table></div></div></section>
+    <section class="doc-section" id="principles"><div class="wrap read"><h2>Principles</h2>
+      <ul><li>The paved path is the easy path, not the only path.</li><li>Safe defaults: checks start as advice, then become rules when teams are ready.</li>
+      <li>Everything is in Git, so every change can be reviewed and reverted.</li><li>Recovery is tested before it is needed.</li></ul></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>&copy; 2026 Saurabh Dindokar · Platform Engineer at KSB Tech · Pune, India</span>
+      <span><a href="https://github.com/saurabhdindokar" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/saurabhdindokar/" rel="me">LinkedIn</a> · <a href="mailto:sirdindokar@gmail.com">Email</a> · <a href="../site-readme.html">About this site</a></span>
+    </div>
+  </footer>
+</body>
+</html>
